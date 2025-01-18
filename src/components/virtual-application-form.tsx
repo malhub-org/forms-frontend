@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { useForm } from "react-hook-form";
 import * as z from "zod";
 
+import { submitApplication } from "@/app/actions/submit-virtual-application";
 import { Button } from "@/components/ui/button";
 import {
   Form,
@@ -15,6 +16,7 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import {
   Select,
   SelectContent,
@@ -22,7 +24,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { useToast } from "@/hooks/use-toast";
+import { useState } from "react";
 
 const formSchema = z.object({
   firstName: z.string().min(2, {
@@ -97,6 +100,9 @@ const formSchema = z.object({
 });
 
 export default function VirtualApplicationForm() {
+  const { toast } = useToast();
+  const [loading, setLoading] = useState(false);
+
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -114,9 +120,37 @@ export default function VirtualApplicationForm() {
     },
   });
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log(values);
-    // Handle form submission here
+  async function onSubmit(values: z.infer<typeof formSchema>) {
+    const formData = new FormData();
+    Object.entries(values).forEach(([key, value]) => {
+      if (value !== undefined) {
+        formData.append(key, value);
+      }
+    });
+
+    setLoading(true);
+
+    const result = await submitApplication(formData);
+    if (result.error) {
+      toast({
+        variant: "destructive",
+        description: result.error,
+      });
+
+      setLoading(false);
+    } else {
+      console.log(result.message, "msg");
+      toast({
+        variant: "success",
+        description: result.message,
+      });
+
+      form.reset();
+
+      setLoading(false);
+
+      // TODO: Open Paystack
+    }
   }
 
   return (
@@ -376,8 +410,8 @@ export default function VirtualApplicationForm() {
           <p className="text-sm text-gray-500 mb-4">
             Please note that you will be charged NGN70,500 for this course.
           </p>
-          <Button type="submit" className="w-full" size="lg">
-            Proceed to Pay
+          <Button type="submit" className="w-full" size="lg" disabled={loading}>
+            {loading ? "Submitting..." : "Proceed to Pay"}
           </Button>
         </form>
       </Form>
