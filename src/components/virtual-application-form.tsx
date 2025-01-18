@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { useForm } from "react-hook-form";
 import * as z from "zod";
 
-import { submitVirtualApplication } from "@/app/actions/submit-virtual-application";
+import { submitVirtualApplication } from "@/app/actions/applications";
 import { Button } from "@/components/ui/button";
 import {
   Form,
@@ -39,12 +39,12 @@ export default function VirtualApplicationForm() {
       lastName: "",
       email: "",
       phone: "",
-      course: "",
-      gender: "",
+      course: "" as unknown as undefined,
+      gender: "" as unknown as undefined,
       country: "",
       state: "",
-      time: "",
-      source: "",
+      time: "" as unknown as undefined,
+      source: "" as unknown as undefined,
       referrer: "",
     },
   });
