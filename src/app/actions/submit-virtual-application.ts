@@ -1,44 +1,9 @@
 "use server";
 
-import { z } from "zod";
+import { formSchemaVirtual } from "@/validators";
 
-const formSchema = z.object({
-  firstName: z.string().min(2),
-  lastName: z.string().min(2),
-  email: z.string().email(),
-  phone: z.string().min(10),
-  course: z.enum([
-    "frontend_coding",
-    "backend_web_developer",
-    "ui_ux_design",
-    "data_analytics",
-    "product_management",
-    "cybersecurity",
-    "technical_writing",
-  ]),
-  gender: z.enum(["male", "female", "other"]),
-  country: z.string().min(2),
-  state: z.string().min(2),
-  time: z.enum([
-    "morning_10am_12pm",
-    "afternoon_1pm_3pm",
-    "evening_5pm_7pm",
-    "evening_7pm_9pm",
-  ]),
-  source: z.enum([
-    "whatsapp",
-    "instagram",
-    "twitter",
-    "linkedin",
-    "google",
-    "referral",
-    "other",
-  ]),
-  referrer: z.string().optional(),
-});
-
-export async function submitApplication(formData: FormData) {
-  const validatedFields = formSchema.safeParse({
+export async function submitVirtualApplication(formData: FormData) {
+  const validatedFields = formSchemaVirtual.safeParse({
     firstName: formData.get("firstName"),
     lastName: formData.get("lastName"),
     email: formData.get("email"),

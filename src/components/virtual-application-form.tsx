@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { useForm } from "react-hook-form";
 import * as z from "zod";
 
-import { submitApplication } from "@/app/actions/submit-virtual-application";
+import { submitVirtualApplication } from "@/app/actions/submit-virtual-application";
 import { Button } from "@/components/ui/button";
 import {
   Form,
@@ -26,85 +26,14 @@ import {
 } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { useState } from "react";
-
-const formSchema = z.object({
-  firstName: z.string().min(2, {
-    message: "First name must be at least 2 characters.",
-  }),
-  lastName: z.string().min(2, {
-    message: "Last name must be at least 2 characters.",
-  }),
-  email: z.string().email({
-    message: "Please enter a valid email address.",
-  }),
-  phone: z.string().min(10, {
-    message: "Please enter a valid phone number.",
-  }),
-  course: z.enum(
-    [
-      "frontend_coding",
-      "backend_web_developer",
-      "ui_ux_design",
-      "data_analytics",
-      "product_management",
-      "cybersecurity",
-      "technical_writing",
-    ],
-    {
-      errorMap: () => ({
-        message: "Please select an option.",
-      }),
-    }
-  ),
-  gender: z.enum(["male", "female", "other"], {
-    errorMap: () => ({
-      message: "Please select one.",
-    }),
-  }),
-  country: z.string().min(2, {
-    message: "Country must be at least 2 characters.",
-  }),
-  state: z.string().min(2, {
-    message: "State must be at least 2 characters.",
-  }),
-  time: z.enum(
-    [
-      "morning_10am_12pm",
-      "afternoon_1pm_3pm",
-      "evening_5pm_7pm",
-      "evening_7pm_9pm",
-    ],
-    {
-      errorMap: () => ({
-        message: "Please select an option.",
-      }),
-    }
-  ),
-  source: z.enum(
-    [
-      "whatsapp",
-      "instagram",
-      "twitter",
-      "linkedin",
-      "google",
-      "referral",
-      "other",
-    ],
-    {
-      errorMap: () => ({
-        message: "Please select an option.",
-      }),
-    }
-  ),
-  referrer: z.string().optional(),
-});
+import { formSchemaVirtual } from "@/validators";
 
 export default function VirtualApplicationForm() {
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
 
-  const form = useForm<z.infer<typeof formSchema>>({
-    resolver: zodResolver(formSchema),
+  const form = useForm<z.infer<typeof formSchemaVirtual>>({
+    resolver: zodResolver(formSchemaVirtual),
     defaultValues: {
       firstName: "",
       lastName: "",
@@ -120,7 +49,7 @@ export default function VirtualApplicationForm() {
     },
   });
 
-  async function onSubmit(values: z.infer<typeof formSchema>) {
+  async function onSubmit(values: z.infer<typeof formSchemaVirtual>) {
     const formData = new FormData();
     Object.entries(values).forEach(([key, value]) => {
       if (value !== undefined) {
@@ -130,7 +59,7 @@ export default function VirtualApplicationForm() {
 
     setLoading(true);
 
-    const result = await submitApplication(formData);
+    const result = await submitVirtualApplication(formData);
     if (result.error) {
       toast({
         variant: "destructive",
