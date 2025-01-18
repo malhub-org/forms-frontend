@@ -39,12 +39,12 @@ export default function VirtualApplicationForm() {
       lastName: "",
       email: "",
       phone: "",
-      course: undefined,
-      gender: undefined,
+      course: "",
+      gender: "",
       country: "",
       state: "",
-      time: undefined,
-      source: undefined,
+      time: "",
+      source: "",
       referrer: "",
     },
   });
@@ -166,7 +166,7 @@ export default function VirtualApplicationForm() {
                 <FormControl>
                   <RadioGroup
                     onValueChange={field.onChange}
-                    defaultValue={field.value}
+                    value={field.value}
                     className="flex flex-col space-y-1"
                   >
                     <FormItem className="flex items-center space-x-3 space-y-0">
@@ -227,10 +227,7 @@ export default function VirtualApplicationForm() {
             render={({ field }) => (
               <FormItem>
                 <FormLabel>Preferred Time</FormLabel>
-                <Select
-                  onValueChange={field.onChange}
-                  defaultValue={field.value}
-                >
+                <Select onValueChange={field.onChange} {...field}>
                   <FormControl>
                     <SelectTrigger>
                       <SelectValue placeholder="Select a time slot" />
@@ -261,10 +258,7 @@ export default function VirtualApplicationForm() {
             render={({ field }) => (
               <FormItem>
                 <FormLabel>Choose your preferred Course</FormLabel>
-                <Select
-                  onValueChange={field.onChange}
-                  defaultValue={field.value}
-                >
+                <Select onValueChange={field.onChange} {...field}>
                   <FormControl>
                     <SelectTrigger>
                       <SelectValue placeholder="Select a course" />
@@ -300,10 +294,7 @@ export default function VirtualApplicationForm() {
             render={({ field }) => (
               <FormItem>
                 <FormLabel>How do you hear about us?</FormLabel>
-                <Select
-                  onValueChange={field.onChange}
-                  defaultValue={field.value}
-                >
+                <Select onValueChange={field.onChange} {...field}>
                   <FormControl>
                     <SelectTrigger>
                       <SelectValue placeholder="Select an option" />
