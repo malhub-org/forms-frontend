@@ -68,7 +68,6 @@ export default function VirtualApplicationForm() {
 
       setLoading(false);
     } else {
-      console.log(result.message, "msg");
       toast({
         variant: "success",
         description: result.message,

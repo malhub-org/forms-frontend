@@ -24,107 +24,61 @@ import {
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-
-const formSchema = z.object({
-  firstName: z.string().min(2, {
-    message: "First name must be at least 2 characters.",
-  }),
-  lastName: z.string().min(2, {
-    message: "Last name must be at least 2 characters.",
-  }),
-  email: z.string().email({
-    message: "Please enter a valid email address.",
-  }),
-  phone: z.string().min(10, {
-    message: "Please enter a valid phone number.",
-  }),
-  city: z.string().min(2, {
-    message: "City must be at least 2 characters.",
-  }),
-  gender: z.enum(["male", "female", "other"], {
-    errorMap: () => ({
-      message: "Please select one.",
-    }),
-  }),
-  description: z.enum(
-    [
-      "school_grad_uni_prep",
-      "school_grad_career_prep",
-      "uni_grad_career_enrichment",
-      "non_tech_switch",
-      "tech_advance",
-      "other",
-    ],
-    {
-      errorMap: () => ({
-        message: "Please select an option.",
-      }),
-    }
-  ),
-  level: z.enum(["beginner", "intermediate", "mid_expert", "expert", "other"], {
-    errorMap: () => ({
-      message: "Please select an option.",
-    }),
-  }),
-  course: z.enum(
-    [
-      "cybersecurity",
-      "frontend",
-      "data_analysis",
-      "backend",
-      "fullstack_python",
-      "fullstack_nodejs",
-      "product_design",
-      "product_management",
-    ],
-    {
-      errorMap: () => ({
-        message: "Please select an option.",
-      }),
-    }
-  ),
-  source: z.enum(
-    [
-      "whatsapp",
-      "instagram",
-      "twitter",
-      "linkedin",
-      "google",
-      "referral",
-      "other",
-    ],
-    {
-      errorMap: () => ({
-        message: "Please select an option.",
-      }),
-    }
-  ),
-  additionalInfo: z.string().optional(),
-  referrer: z.string().optional(),
-});
+import { formSchemaOnsite } from "@/validators";
+import { submitOnsiteApplication } from "@/app/actions/applications";
+import { useState } from "react";
+import { useToast } from "@/hooks/use-toast";
 
 export default function OnsiteApplicationForm() {
-  const form = useForm<z.infer<typeof formSchema>>({
-    resolver: zodResolver(formSchema),
+  const { toast } = useToast();
+  const [loading, setLoading] = useState(false);
+
+  const form = useForm<z.infer<typeof formSchemaOnsite>>({
+    resolver: zodResolver(formSchemaOnsite),
     defaultValues: {
       firstName: "",
       lastName: "",
       email: "",
       phone: "",
       city: "",
-      gender: undefined,
-      description: undefined,
-      level: undefined,
-      course: undefined,
-      source: undefined,
+      gender: "" as unknown as undefined,
+      description: "" as unknown as undefined,
+      level: "" as unknown as undefined,
+      course: "" as unknown as undefined,
+      source: "" as unknown as undefined,
       additionalInfo: "",
       referrer: "",
     },
   });
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log(values);
-    // Handle form submission here
+  async function onSubmit(values: z.infer<typeof formSchemaOnsite>) {
+    const formData = new FormData();
+    Object.entries(values).forEach(([key, value]) => {
+      if (value !== undefined) {
+        formData.append(key, value);
+      }
+    });
+
+    setLoading(true);
+
+    const result = await submitOnsiteApplication(formData);
+    if (result.error) {
+      toast({
+        variant: "destructive",
+        description: result.error,
+      });
+
+      setLoading(false);
+    } else {
+      toast({
+        variant: "success",
+        description: result.message,
+      });
+
+      form.reset();
+
+      setLoading(false);
+    }
   }
 
   return (
@@ -224,7 +178,7 @@ export default function OnsiteApplicationForm() {
                 <FormControl>
                   <RadioGroup
                     onValueChange={field.onChange}
-                    defaultValue={field.value}
+                    value={field.value}
                     className="flex flex-col space-y-1"
                   >
                     <FormItem className="flex items-center space-x-3 space-y-0">
@@ -257,10 +211,7 @@ export default function OnsiteApplicationForm() {
             render={({ field }) => (
               <FormItem>
                 <FormLabel>What best describes you?</FormLabel>
-                <Select
-                  onValueChange={field.onChange}
-                  defaultValue={field.value}
-                >
+                <Select onValueChange={field.onChange} {...field}>
                   <FormControl>
                     <SelectTrigger>
                       <SelectValue placeholder="Select an option" />
@@ -295,10 +246,7 @@ export default function OnsiteApplicationForm() {
             render={({ field }) => (
               <FormItem>
                 <FormLabel>Specify your level</FormLabel>
-                <Select
-                  onValueChange={field.onChange}
-                  defaultValue={field.value}
-                >
+                <Select onValueChange={field.onChange} {...field}>
                   <FormControl>
                     <SelectTrigger>
                       <SelectValue placeholder="Select your level" />
@@ -322,10 +270,7 @@ export default function OnsiteApplicationForm() {
             render={({ field }) => (
               <FormItem>
                 <FormLabel>Choose your preferred Course</FormLabel>
-                <Select
-                  onValueChange={field.onChange}
-                  defaultValue={field.value}
-                >
+                <Select onValueChange={field.onChange} {...field}>
                   <FormControl>
                     <SelectTrigger>
                       <SelectValue placeholder="Select a course" />
@@ -362,10 +307,7 @@ export default function OnsiteApplicationForm() {
             render={({ field }) => (
               <FormItem>
                 <FormLabel>How do you hear about us?</FormLabel>
-                <Select
-                  onValueChange={field.onChange}
-                  defaultValue={field.value}
-                >
+                <Select onValueChange={field.onChange} {...field}>
                   <FormControl>
                     <SelectTrigger>
                       <SelectValue placeholder="Select an option" />
@@ -415,8 +357,8 @@ export default function OnsiteApplicationForm() {
               </FormItem>
             )}
           />
-          <Button type="submit" className="w-full" size="lg">
-            Submit Application
+          <Button type="submit" className="w-full" size="lg" disabled={loading}>
+            {loading ? "Submitting..." : "Submit Application"}
           </Button>
         </form>
       </Form>
