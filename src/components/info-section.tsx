@@ -21,7 +21,7 @@ export default function InfoSection() {
             </h3>
 
             <p className="pb-4">
-              {new Date().getFullYear()} &copy; MalHub. All rights reserved.
+              {new Date().getFullYear()} &copy; MALhub. All rights reserved.
             </p>
           </div>
         </div>

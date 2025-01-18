@@ -1,14 +1,14 @@
-import ApplicationForm from "@/components/application-form";
+import OnsiteApplicationForm from "@/components/onsite-application-form";
 import InfoSection from "@/components/info-section";
 
 const Page = () => {
   return (
     <main className="grid lg:grid-cols-2">
-      <div className="relative lg:sticky lg:top-0 h-screen">
+      <div className="relative hidden lg:block lg:sticky lg:top-0 h-screen">
         <InfoSection />
       </div>
       <div>
-        <ApplicationForm />
+        <OnsiteApplicationForm />
       </div>
     </main>
   );

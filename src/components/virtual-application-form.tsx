@@ -22,7 +22,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Textarea } from "@/components/ui/textarea";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 
 const formSchema = z.object({
@@ -38,43 +37,66 @@ const formSchema = z.object({
   phone: z.string().min(10, {
     message: "Please enter a valid phone number.",
   }),
-  city: z.string().min(2, {
-    message: "City must be at least 2 characters.",
+  course: z.enum(
+    [
+      "frontend_coding",
+      "backend_web_developer",
+      "ui_ux_design",
+      "data_analytics",
+      "product_management",
+      "cybersecurity",
+      "technical_writing",
+    ],
+    {
+      errorMap: () => ({
+        message: "Please select an option.",
+      }),
+    }
+  ),
+  gender: z.enum(["male", "female", "other"], {
+    errorMap: () => ({
+      message: "Please select one.",
+    }),
   }),
-  gender: z.enum(["male", "female", "other"]),
-  description: z.enum([
-    "school_grad_uni_prep",
-    "school_grad_career_prep",
-    "uni_grad_career_enrichment",
-    "non_tech_switch",
-    "tech_advance",
-    "other",
-  ]),
-  level: z.enum(["beginner", "intermediate", "mid_expert", "expert", "other"]),
-  course: z.enum([
-    "cybersecurity",
-    "frontend",
-    "data_analysis",
-    "backend",
-    "fullstack_python",
-    "fullstack_nodejs",
-    "product_design",
-    "product_management",
-  ]),
-  source: z.enum([
-    "whatsapp",
-    "instagram",
-    "twitter",
-    "linkedin",
-    "google",
-    "referral",
-    "other",
-  ]),
-  additionalInfo: z.string().optional(),
+  country: z.string().min(2, {
+    message: "Country must be at least 2 characters.",
+  }),
+  state: z.string().min(2, {
+    message: "State must be at least 2 characters.",
+  }),
+  time: z.enum(
+    [
+      "morning_10am_12pm",
+      "afternoon_1pm_3pm",
+      "evening_5pm_7pm",
+      "evening_7pm_9pm",
+    ],
+    {
+      errorMap: () => ({
+        message: "Please select an option.",
+      }),
+    }
+  ),
+  source: z.enum(
+    [
+      "whatsapp",
+      "instagram",
+      "twitter",
+      "linkedin",
+      "google",
+      "referral",
+      "other",
+    ],
+    {
+      errorMap: () => ({
+        message: "Please select an option.",
+      }),
+    }
+  ),
   referrer: z.string().optional(),
 });
 
-export default function ApplicationForm() {
+export default function VirtualApplicationForm() {
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -82,13 +104,12 @@ export default function ApplicationForm() {
       lastName: "",
       email: "",
       phone: "",
-      city: "",
-      gender: "",
-      description: "",
-      level: "",
-      course: "",
-      source: "",
-      additionalInfo: "",
+      course: undefined,
+      gender: undefined,
+      country: "",
+      state: "",
+      time: undefined,
+      source: undefined,
       referrer: "",
     },
   });
@@ -103,14 +124,14 @@ export default function ApplicationForm() {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
-      className="overflow-scroll p-12"
+      className="overflow-scroll p-6 lg:p-12"
     >
       <div className="mb-12">
-        <h2 className="text-3xl font-bold text-foreground">
-          Apply to our onsite programme
+        <h2 className="text-2xl lg:text-3xl font-bold text-foreground">
+          Apply to our virtual programme
         </h2>
 
-        <p className="text-sm text-gray-500 mt-1">
+        <p className="text-sm text-gray-500 mt-3">
           Take the next step to become a highly sought-after tech enthusiast.
         </p>
       </div>
@@ -172,19 +193,6 @@ export default function ApplicationForm() {
                 </FormItem>
               )}
             />
-            <FormField
-              control={form.control}
-              name="city"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>City</FormLabel>
-                  <FormControl>
-                    <Input placeholder="New York" {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
           </div>
           <FormField
             control={form.control}
@@ -222,65 +230,62 @@ export default function ApplicationForm() {
               </FormItem>
             )}
           />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <FormField
+              control={form.control}
+              name="country"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Country</FormLabel>
+                  <FormControl>
+                    <Input placeholder="Enter your country" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="state"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>State</FormLabel>
+                  <FormControl>
+                    <Input placeholder="Enter your state" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+          </div>
           <FormField
             control={form.control}
-            name="description"
+            name="time"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>What best describes you?</FormLabel>
+                <FormLabel>Preferred Time</FormLabel>
                 <Select
                   onValueChange={field.onChange}
                   defaultValue={field.value}
                 >
                   <FormControl>
                     <SelectTrigger>
-                      <SelectValue placeholder="Select an option" />
+                      <SelectValue placeholder="Select a time slot" />
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent>
-                    <SelectItem value="school_grad_uni_prep">
-                      School graduates looking for University Preparations
+                    <SelectItem value="morning_10am_12pm">
+                      Morning - 10:00 AM - 12:00 PM WAT
                     </SelectItem>
-                    <SelectItem value="school_grad_career_prep">
-                      School graduates looking for Career Preparations
+                    <SelectItem value="afternoon_1pm_3pm">
+                      Afternoon - 01:00 PM - 03:00 PM WAT
                     </SelectItem>
-                    <SelectItem value="uni_grad_career_enrichment">
-                      University graduates looking for Career Enrichment
+                    <SelectItem value="evening_5pm_7pm">
+                      Evening - 5:00 PM - 7:00 PM WAT
                     </SelectItem>
-                    <SelectItem value="non_tech_switch">
-                      Non-tech workers want to switch career
+                    <SelectItem value="evening_7pm_9pm">
+                      Evening - 7:00 PM - 9:00 PM WAT
                     </SelectItem>
-                    <SelectItem value="tech_advance">
-                      Tech workers want to advance career
-                    </SelectItem>
-                    <SelectItem value="other">Other</SelectItem>
-                  </SelectContent>
-                </Select>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-          <FormField
-            control={form.control}
-            name="level"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Specify your level</FormLabel>
-                <Select
-                  onValueChange={field.onChange}
-                  defaultValue={field.value}
-                >
-                  <FormControl>
-                    <SelectTrigger>
-                      <SelectValue placeholder="Select your level" />
-                    </SelectTrigger>
-                  </FormControl>
-                  <SelectContent>
-                    <SelectItem value="beginner">Beginner</SelectItem>
-                    <SelectItem value="intermediate">Intermediate</SelectItem>
-                    <SelectItem value="mid_expert">Mid-Expert</SelectItem>
-                    <SelectItem value="expert">Expert</SelectItem>
-                    <SelectItem value="other">Other</SelectItem>
                   </SelectContent>
                 </Select>
                 <FormMessage />
@@ -303,23 +308,22 @@ export default function ApplicationForm() {
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent>
-                    <SelectItem value="cybersecurity">Cybersecurity</SelectItem>
-                    <SelectItem value="frontend">
-                      Frontend Development
+                    <SelectItem value="frontend_coding">
+                      Frontend Coding
                     </SelectItem>
-                    <SelectItem value="data_analysis">Data Analysis</SelectItem>
-                    <SelectItem value="backend">Backend Development</SelectItem>
-                    <SelectItem value="fullstack_python">
-                      Full Stack Development (Python)
+                    <SelectItem value="backend_web_developer">
+                      Backend Web Developer
                     </SelectItem>
-                    <SelectItem value="fullstack_nodejs">
-                      Full Stack Development (NodeJs)
-                    </SelectItem>
-                    <SelectItem value="product_design">
-                      Product Design (UIUX)
+                    <SelectItem value="ui_ux_design">UI/UX Design</SelectItem>
+                    <SelectItem value="data_analytics">
+                      Data Analytics
                     </SelectItem>
                     <SelectItem value="product_management">
                       Product Management
+                    </SelectItem>
+                    <SelectItem value="cybersecurity">Cybersecurity</SelectItem>
+                    <SelectItem value="technical_writing">
+                      Technical Writing
                     </SelectItem>
                   </SelectContent>
                 </Select>
@@ -358,23 +362,6 @@ export default function ApplicationForm() {
           />
           <FormField
             control={form.control}
-            name="additionalInfo"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Additional Information</FormLabel>
-                <FormControl>
-                  <Textarea
-                    placeholder="Any additional information you'd like to share..."
-                    className="resize-none"
-                    {...field}
-                  />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-          <FormField
-            control={form.control}
             name="referrer"
             render={({ field }) => (
               <FormItem>
@@ -386,8 +373,11 @@ export default function ApplicationForm() {
               </FormItem>
             )}
           />
+          <p className="text-sm text-gray-500 mb-4">
+            Please note that you will be charged NGN70,500 for this course.
+          </p>
           <Button type="submit" className="w-full" size="lg">
-            Submit Application
+            Proceed to Pay
           </Button>
         </form>
       </Form>
