@@ -26,13 +26,16 @@ export async function submitVirtualApplication(formData: FormData) {
   }
 
   try {
-    const response = await fetch(`${process.env.API_URL}/virtual-application`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(validatedFields.data),
-    });
+    const response = await fetch(
+      `${process.env.API_URL}/virtual-applications`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(validatedFields.data),
+      }
+    );
 
     if (!response.ok) {
       const errorData = await response.json();
@@ -85,7 +88,7 @@ export async function submitOnsiteApplication(formData: FormData) {
   }
 
   try {
-    const response = await fetch(`${process.env.API_URL}/onsite-application`, {
+    const response = await fetch(`${process.env.API_URL}/onsite-applications`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
