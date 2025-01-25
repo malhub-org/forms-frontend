@@ -5,7 +5,6 @@ import { motion } from "framer-motion";
 import { useForm } from "react-hook-form";
 import * as z from "zod";
 
-import { submitVirtualApplication } from "@/app/actions/applications";
 import { Button } from "@/components/ui/button";
 import {
   Form,
@@ -25,8 +24,30 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
-import { useState } from "react";
 import { formSchemaVirtual } from "@/validators";
+import { useEffect, useState } from "react";
+// import { usePaystackPayment } from "react-paystack";
+import Swal from "sweetalert2";
+
+interface CustomField {
+  display_name: string;
+  value: string;
+  variable_name: string;
+}
+
+interface Metadata {
+  custom_fields: CustomField[];
+}
+
+interface PaystackConfig {
+  reference: string;
+  email: string;
+  firstName: string;
+  lastName: string;
+  amount: number; // Amount in kobo (NGN)
+  key: string;
+  metadata: Metadata;
+}
 
 export default function VirtualApplicationForm() {
   const { toast } = useToast();
@@ -49,35 +70,113 @@ export default function VirtualApplicationForm() {
     },
   });
 
-  async function onSubmit(values: z.infer<typeof formSchemaVirtual>) {
-    const formData = new FormData();
-    Object.entries(values).forEach(([key, value]) => {
-      if (value !== undefined) {
-        formData.append(key, value);
-      }
+  const config: PaystackConfig = {
+    reference: new Date().getTime().toString(),
+    email: form.getValues().email,
+    firstName: form.getValues().firstName,
+    lastName: form.getValues().lastName,
+    amount: 7050000, // Amount in kobo (NGN)
+    key: process.env.NEXT_PUBLIC_PAYSTACK_PUBLIC_KEY!,
+    metadata: {
+      custom_fields: [
+        {
+          display_name: "applicationId",
+          value: "",
+          variable_name: "applicationId",
+        },
+      ],
+    },
+  };
+
+  useEffect(() => {
+    // Dynamically load Paystack script
+    const script = document.createElement("script");
+    script.src = "https://js.paystack.co/v1/inline.js";
+    script.async = true;
+    document.body.appendChild(script);
+
+    // Cleanup the script on component unmount
+    return () => {
+      document.body.removeChild(script);
+    };
+  }, []);
+
+  const handlePayment = (config: PaystackConfig) => {
+    const handler = window.PaystackPop.setup({
+      ...config,
+      currency: "NGN",
+      callback: function () {
+        Swal.fire({
+          icon: "success",
+          title: "Payment Successful!",
+          text: "Thank you for your payment! We'd get in touch with you soon.",
+          focusConfirm: false,
+        });
+
+        form.reset();
+      },
+      onClose: () => {
+        Swal.fire({
+          icon: "warning",
+          title: "Payment Incomplete",
+          text: "You closed the payment dialog before completing the transaction. Please try again if you want to proceed.",
+          focusConfirm: false,
+        });
+      },
     });
 
+    console.log(handler, "handler...");
+
+    // Open Paystack popup
+    handler.openIframe();
+  };
+
+  async function onSubmit(values: z.infer<typeof formSchemaVirtual>) {
     setLoading(true);
 
-    const result = await submitVirtualApplication(formData);
-    if (result.error) {
+    try {
+      const response = await fetch(
+        `${process.env.NEXT_PUBLIC_API_URL}/virtual-applications`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(values),
+        }
+      );
+
+      const res = await response.json();
+
+      if (res.status === "error") {
+        throw new Error(res.message);
+      }
+
+      const applicationId = res.data._id;
+
+      const updatedConfig = {
+        ...config,
+        metadata: {
+          custom_fields: [
+            {
+              display_name: "applicationId",
+              value: applicationId,
+              variable_name: "applicationId",
+            },
+          ],
+        },
+      };
+
+      handlePayment(updatedConfig);
+    } catch (error) {
+      console.log(error);
       toast({
         variant: "destructive",
-        description: result.error,
+        description:
+          error instanceof Error ? error.message : "Something went wrong",
       });
-
+    } finally {
       setLoading(false);
-    } else {
-      toast({
-        variant: "success",
-        description: result.message,
-      });
-
-      form.reset();
-
-      setLoading(false);
-
-      // TODO: Open Paystack
     }
   }
 

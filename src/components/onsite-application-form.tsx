@@ -15,6 +15,7 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import {
   Select,
   SelectContent,
@@ -23,11 +24,9 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { formSchemaOnsite } from "@/validators";
-import { submitOnsiteApplication } from "@/app/actions/applications";
-import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
+import { formSchemaOnsite } from "@/validators";
+import { useState } from "react";
 
 export default function OnsiteApplicationForm() {
   const { toast } = useToast();
@@ -52,31 +51,40 @@ export default function OnsiteApplicationForm() {
   });
 
   async function onSubmit(values: z.infer<typeof formSchemaOnsite>) {
-    const formData = new FormData();
-    Object.entries(values).forEach(([key, value]) => {
-      if (value !== undefined) {
-        formData.append(key, value);
-      }
-    });
-
     setLoading(true);
 
-    const result = await submitOnsiteApplication(formData);
-    if (result.error) {
-      toast({
-        variant: "destructive",
-        description: result.error,
-      });
+    try {
+      const response = await fetch(
+        `${process.env.NEXT_PUBLIC_API_URL}/onsite-applications`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(values),
+        }
+      );
 
-      setLoading(false);
-    } else {
+      const res = await response.json();
+
+      if (res.status === "error") {
+        throw new Error(res.message);
+      }
+
       toast({
         variant: "success",
-        description: result.message,
+        description: res.message,
       });
 
       form.reset();
-
+    } catch (error) {
+      console.log(error);
+      toast({
+        variant: "destructive",
+        description:
+          error instanceof Error ? error.message : "something went wrong",
+      });
+    } finally {
       setLoading(false);
     }
   }
