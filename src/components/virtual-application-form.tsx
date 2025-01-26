@@ -28,6 +28,7 @@ import { formSchemaVirtual } from "@/validators";
 import { useEffect, useState } from "react";
 // import { usePaystackPayment } from "react-paystack";
 import Swal from "sweetalert2";
+import { generateToken } from "@/lib/utils";
 
 interface CustomField {
   display_name: string;
@@ -135,12 +136,15 @@ export default function VirtualApplicationForm() {
     setLoading(true);
 
     try {
+      const token = generateToken("virtual");
+
       const response = await fetch(
         `${process.env.NEXT_PUBLIC_API_URL}/virtual-applications`,
         {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
+            authorization: `Bearer ${token}`,
           },
           body: JSON.stringify(values),
         }

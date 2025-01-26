@@ -27,6 +27,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { formSchemaOnsite } from "@/validators";
 import { useState } from "react";
+import { generateToken } from "@/lib/utils";
 
 export default function OnsiteApplicationForm() {
   const { toast } = useToast();
@@ -54,12 +55,15 @@ export default function OnsiteApplicationForm() {
     setLoading(true);
 
     try {
+      const token = generateToken("onsite");
+
       const response = await fetch(
         `${process.env.NEXT_PUBLIC_API_URL}/onsite-applications`,
         {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
+            authorization: `Bearer ${token}`,
           },
           body: JSON.stringify(values),
         }
