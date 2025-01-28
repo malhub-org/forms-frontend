@@ -29,17 +29,24 @@ export const formSchemaVirtual = z.object({
       }),
     }
   ),
-  gender: z.enum(["male", "female", "other"], {
-    errorMap: () => ({
-      message: "Please select one.",
-    }),
+  location: z.string().min(2, {
+    message: "Location must be at least 2 characters.",
   }),
-  country: z.string().min(2, {
-    message: "Country must be at least 2 characters.",
-  }),
-  state: z.string().min(2, {
-    message: "State must be at least 2 characters.",
-  }),
+  description: z.enum(
+    [
+      "school_grad_uni_prep",
+      "school_grad_career_prep",
+      "uni_grad_career_enrichment",
+      "non_tech_switch",
+      "tech_advance",
+      "other",
+    ],
+    {
+      errorMap: () => ({
+        message: "Please select an option.",
+      }),
+    }
+  ),
   time: z.enum(
     [
       "morning_10am_12pm",
@@ -69,7 +76,6 @@ export const formSchemaVirtual = z.object({
       }),
     }
   ),
-  referrer: z.string().optional(),
 });
 
 export const formSchemaOnsite = z.object({
@@ -85,13 +91,8 @@ export const formSchemaOnsite = z.object({
   phone: z.string().min(10, {
     message: "Please enter a valid phone number.",
   }),
-  city: z.string().min(2, {
-    message: "City must be at least 2 characters.",
-  }),
-  gender: z.enum(["male", "female", "other"], {
-    errorMap: () => ({
-      message: "Please select one.",
-    }),
+  location: z.string().min(2, {
+    message: "Location must be at least 2 characters.",
   }),
   description: z.enum(
     [
@@ -108,11 +109,6 @@ export const formSchemaOnsite = z.object({
       }),
     }
   ),
-  level: z.enum(["beginner", "intermediate", "mid_expert", "expert", "other"], {
-    errorMap: () => ({
-      message: "Please select an option.",
-    }),
-  }),
   course: z.enum(
     [
       "cybersecurity",
@@ -146,6 +142,4 @@ export const formSchemaOnsite = z.object({
       }),
     }
   ),
-  additionalInfo: z.string().optional(),
-  referrer: z.string().optional(),
 });

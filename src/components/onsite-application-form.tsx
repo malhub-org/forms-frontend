@@ -15,7 +15,6 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import {
   Select,
   SelectContent,
@@ -23,11 +22,10 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
+import { generateToken } from "@/lib/utils";
 import { formSchemaOnsite } from "@/validators";
 import { useState } from "react";
-import { generateToken } from "@/lib/utils";
 
 export default function OnsiteApplicationForm() {
   const { toast } = useToast();
@@ -40,14 +38,10 @@ export default function OnsiteApplicationForm() {
       lastName: "",
       email: "",
       phone: "",
-      city: "",
-      gender: "" as unknown as undefined,
+      location: "",
       description: "" as unknown as undefined,
-      level: "" as unknown as undefined,
       course: "" as unknown as undefined,
       source: "" as unknown as undefined,
-      additionalInfo: "",
-      referrer: "",
     },
   });
 
@@ -169,54 +163,18 @@ export default function OnsiteApplicationForm() {
             />
             <FormField
               control={form.control}
-              name="city"
+              name="location"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>City</FormLabel>
+                  <FormLabel>Location</FormLabel>
                   <FormControl>
-                    <Input placeholder="New York" {...field} />
+                    <Input placeholder="Where are you located" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
               )}
             />
           </div>
-          <FormField
-            control={form.control}
-            name="gender"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Gender</FormLabel>
-                <FormControl>
-                  <RadioGroup
-                    onValueChange={field.onChange}
-                    value={field.value}
-                    className="flex flex-col space-y-1"
-                  >
-                    <FormItem className="flex items-center space-x-3 space-y-0">
-                      <FormControl>
-                        <RadioGroupItem value="male" />
-                      </FormControl>
-                      <FormLabel className="font-normal">Male</FormLabel>
-                    </FormItem>
-                    <FormItem className="flex items-center space-x-3 space-y-0">
-                      <FormControl>
-                        <RadioGroupItem value="female" />
-                      </FormControl>
-                      <FormLabel className="font-normal">Female</FormLabel>
-                    </FormItem>
-                    <FormItem className="flex items-center space-x-3 space-y-0">
-                      <FormControl>
-                        <RadioGroupItem value="other" />
-                      </FormControl>
-                      <FormLabel className="font-normal">Other</FormLabel>
-                    </FormItem>
-                  </RadioGroup>
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
           <FormField
             control={form.control}
             name="description"
@@ -245,30 +203,6 @@ export default function OnsiteApplicationForm() {
                     <SelectItem value="tech_advance">
                       Tech workers want to advance career
                     </SelectItem>
-                    <SelectItem value="other">Other</SelectItem>
-                  </SelectContent>
-                </Select>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-          <FormField
-            control={form.control}
-            name="level"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Specify your level</FormLabel>
-                <Select onValueChange={field.onChange} {...field}>
-                  <FormControl>
-                    <SelectTrigger>
-                      <SelectValue placeholder="Select your level" />
-                    </SelectTrigger>
-                  </FormControl>
-                  <SelectContent>
-                    <SelectItem value="beginner">Beginner</SelectItem>
-                    <SelectItem value="intermediate">Intermediate</SelectItem>
-                    <SelectItem value="mid_expert">Mid-Expert</SelectItem>
-                    <SelectItem value="expert">Expert</SelectItem>
                     <SelectItem value="other">Other</SelectItem>
                   </SelectContent>
                 </Select>
@@ -335,36 +269,6 @@ export default function OnsiteApplicationForm() {
                     <SelectItem value="other">Other</SelectItem>
                   </SelectContent>
                 </Select>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-          <FormField
-            control={form.control}
-            name="additionalInfo"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Additional Information</FormLabel>
-                <FormControl>
-                  <Textarea
-                    placeholder="Any additional information you'd like to share..."
-                    className="resize-none"
-                    {...field}
-                  />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-          <FormField
-            control={form.control}
-            name="referrer"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Who referred you?</FormLabel>
-                <FormControl>
-                  <Input placeholder="Referrer's name" {...field} />
-                </FormControl>
                 <FormMessage />
               </FormItem>
             )}

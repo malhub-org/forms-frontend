@@ -15,7 +15,6 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import {
   Select,
   SelectContent,
@@ -27,8 +26,8 @@ import { useToast } from "@/hooks/use-toast";
 import { formSchemaVirtual } from "@/validators";
 import { useEffect, useState } from "react";
 // import { usePaystackPayment } from "react-paystack";
-import Swal from "sweetalert2";
 import { generateToken } from "@/lib/utils";
+import Swal from "sweetalert2";
 
 interface CustomField {
   display_name: string;
@@ -61,13 +60,11 @@ export default function VirtualApplicationForm() {
       lastName: "",
       email: "",
       phone: "",
+      location: "",
+      description: "" as unknown as undefined,
       course: "" as unknown as undefined,
-      gender: "" as unknown as undefined,
-      country: "",
-      state: "",
       time: "" as unknown as undefined,
       source: "" as unknown as undefined,
-      referrer: "",
     },
   });
 
@@ -258,65 +255,15 @@ export default function VirtualApplicationForm() {
                 </FormItem>
               )}
             />
-          </div>
-          <FormField
-            control={form.control}
-            name="gender"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Gender</FormLabel>
-                <FormControl>
-                  <RadioGroup
-                    onValueChange={field.onChange}
-                    value={field.value}
-                    className="flex flex-col space-y-1"
-                  >
-                    <FormItem className="flex items-center space-x-3 space-y-0">
-                      <FormControl>
-                        <RadioGroupItem value="male" />
-                      </FormControl>
-                      <FormLabel className="font-normal">Male</FormLabel>
-                    </FormItem>
-                    <FormItem className="flex items-center space-x-3 space-y-0">
-                      <FormControl>
-                        <RadioGroupItem value="female" />
-                      </FormControl>
-                      <FormLabel className="font-normal">Female</FormLabel>
-                    </FormItem>
-                    <FormItem className="flex items-center space-x-3 space-y-0">
-                      <FormControl>
-                        <RadioGroupItem value="other" />
-                      </FormControl>
-                      <FormLabel className="font-normal">Other</FormLabel>
-                    </FormItem>
-                  </RadioGroup>
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+
             <FormField
               control={form.control}
-              name="country"
+              name="location"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Country</FormLabel>
+                  <FormLabel>Location</FormLabel>
                   <FormControl>
-                    <Input placeholder="Enter your country" {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name="state"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>State</FormLabel>
-                  <FormControl>
-                    <Input placeholder="Enter your state" {...field} />
+                    <Input placeholder="Where are you located" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -325,29 +272,33 @@ export default function VirtualApplicationForm() {
           </div>
           <FormField
             control={form.control}
-            name="time"
+            name="description"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Preferred Time</FormLabel>
+                <FormLabel>What best describes you?</FormLabel>
                 <Select onValueChange={field.onChange} {...field}>
                   <FormControl>
                     <SelectTrigger>
-                      <SelectValue placeholder="Select a time slot" />
+                      <SelectValue placeholder="Select an option" />
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent>
-                    <SelectItem value="morning_10am_12pm">
-                      Morning - 10:00 AM - 12:00 PM WAT
+                    <SelectItem value="school_grad_uni_prep">
+                      School graduates looking for University Preparations
                     </SelectItem>
-                    <SelectItem value="afternoon_1pm_3pm">
-                      Afternoon - 01:00 PM - 03:00 PM WAT
+                    <SelectItem value="school_grad_career_prep">
+                      School graduates looking for Career Preparations
                     </SelectItem>
-                    <SelectItem value="evening_5pm_7pm">
-                      Evening - 5:00 PM - 7:00 PM WAT
+                    <SelectItem value="uni_grad_career_enrichment">
+                      University graduates looking for Career Enrichment
                     </SelectItem>
-                    <SelectItem value="evening_7pm_9pm">
-                      Evening - 7:00 PM - 9:00 PM WAT
+                    <SelectItem value="non_tech_switch">
+                      Non-tech workers want to switch career
                     </SelectItem>
+                    <SelectItem value="tech_advance">
+                      Tech workers want to advance career
+                    </SelectItem>
+                    <SelectItem value="other">Other</SelectItem>
                   </SelectContent>
                 </Select>
                 <FormMessage />
@@ -392,6 +343,37 @@ export default function VirtualApplicationForm() {
           />
           <FormField
             control={form.control}
+            name="time"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Preferred Time</FormLabel>
+                <Select onValueChange={field.onChange} {...field}>
+                  <FormControl>
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select a time slot" />
+                    </SelectTrigger>
+                  </FormControl>
+                  <SelectContent>
+                    <SelectItem value="morning_10am_12pm">
+                      Morning - 10:00 AM - 12:00 PM WAT
+                    </SelectItem>
+                    <SelectItem value="afternoon_1pm_3pm">
+                      Afternoon - 01:00 PM - 03:00 PM WAT
+                    </SelectItem>
+                    <SelectItem value="evening_5pm_7pm">
+                      Evening - 5:00 PM - 7:00 PM WAT
+                    </SelectItem>
+                    <SelectItem value="evening_7pm_9pm">
+                      Evening - 7:00 PM - 9:00 PM WAT
+                    </SelectItem>
+                  </SelectContent>
+                </Select>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          <FormField
+            control={form.control}
             name="source"
             render={({ field }) => (
               <FormItem>
@@ -416,22 +398,6 @@ export default function VirtualApplicationForm() {
               </FormItem>
             )}
           />
-          <FormField
-            control={form.control}
-            name="referrer"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Who referred you?</FormLabel>
-                <FormControl>
-                  <Input placeholder="Referrer's name" {...field} />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-          <p className="text-sm text-gray-500 mb-4">
-            Please note that you will be charged NGN70,500 for this course.
-          </p>
           <Button type="submit" className="w-full" size="lg" disabled={loading}>
             {loading ? "Submitting..." : "Proceed to Pay"}
           </Button>
