@@ -123,8 +123,6 @@ export default function VirtualApplicationForm() {
       },
     });
 
-    console.log(handler, "handler...");
-
     // Open Paystack popup
     handler.openIframe();
   };
@@ -133,7 +131,7 @@ export default function VirtualApplicationForm() {
     setLoading(true);
 
     try {
-      const token = generateToken("virtual");
+      const token = generateToken("virtual-456");
 
       const response = await fetch(
         `${process.env.NEXT_PUBLIC_API_URL}/virtual-applications`,
@@ -149,7 +147,7 @@ export default function VirtualApplicationForm() {
 
       const res = await response.json();
 
-      if (res.status === "error") {
+      if (res.status === "error" || res.status === "fail") {
         throw new Error(res.message);
       }
 

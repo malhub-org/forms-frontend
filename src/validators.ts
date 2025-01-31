@@ -143,3 +143,28 @@ export const formSchemaOnsite = z.object({
     }
   ),
 });
+
+export const formSchemaCoWorkingSpace = z.object({
+  firstName: z.string().min(2, {
+    message: "First name must be at least 2 characters.",
+  }),
+  lastName: z.string().min(2, {
+    message: "Last name must be at least 2 characters.",
+  }),
+  email: z.string().email({
+    message: "Please enter a valid email address.",
+  }),
+  phone: z.string().min(10, {
+    message: "Please enter a valid phone number.",
+  }),
+  officeType: z.enum(["public_space", "private_space", "office_space"], {
+    errorMap: () => ({
+      message: "Please select an option.",
+    }),
+  }),
+  duration: z.enum(["monthly", "weekly", "daily"], {
+    errorMap: () => ({
+      message: "Please select an option.",
+    }),
+  }),
+});

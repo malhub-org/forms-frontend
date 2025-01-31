@@ -49,7 +49,7 @@ export default function OnsiteApplicationForm() {
     setLoading(true);
 
     try {
-      const token = generateToken("onsite");
+      const token = generateToken("onsite-123");
 
       const response = await fetch(
         `${process.env.NEXT_PUBLIC_API_URL}/onsite-applications`,
@@ -65,7 +65,7 @@ export default function OnsiteApplicationForm() {
 
       const res = await response.json();
 
-      if (res.status === "error") {
+      if (res.status === "error" || res.status === "fail") {
         throw new Error(res.message);
       }
 
