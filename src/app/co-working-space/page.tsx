@@ -1,5 +1,5 @@
-import CoWorkingSpaceForm from "@/components/co-working-space-form";
-import InfoSection from "@/components/info-section";
+import CoWorkingSpaceForm from "../../components/co-working-space-form";
+import InfoSection from "../../components/info-section";
 
 const Page = () => {
   return (

@@ -1,10 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import illustration from "@/public/illustration.png";
-import space from "@/public/space.png";
+import illustration from "../../public/illustration.png";
+import space from "../../public/space.png";
 
-import logo from "@/public/white-logo.png";
+import logo from "../../public/white-logo.png";
 import { usePathname } from "next/navigation";
 
 export default function InfoSection() {
