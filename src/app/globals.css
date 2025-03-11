@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 body {
-  letter-spacing: 1.2;
+  letter-spacing: 1.2px;
 }
 
 @layer base {
