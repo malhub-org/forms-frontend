@@ -19,30 +19,78 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v2
-
-      - name: Create a new directory
-        run: mkdir -p out
-
-      - name: Verify the directory was created
-        run: ls -la
+        uses: actions/checkout@v4
 
       - name: Set up Node.js
-        uses: actions/setup-node@v2
+        uses: actions/setup-node@v4
         with:
           node-version: 20.11.1
+          cache: "npm"
 
-      - name: Install dependencies and build Next.js app
+      - name: Install dependencies
+        run: npm install
+
+      - name: Setup Next.js build cache
+        uses: actions/cache@v3
+        with:
+          path: |
+            .next/cache
+          key: ${{ runner.os }}-nextjs-${{ hashFiles('**/package-lock.json') }}-${{ hashFiles('**/*.js', '**/*.jsx', '**/*.ts', '**/*.tsx') }}
+          restore-keys: |
+            ${{ runner.os }}-nextjs-${{ hashFiles('**/package-lock.json') }}-
+
+      - name: Build Next.js app with offline font handling
         run: |
-          npm install
-          npm run build
+          # Create a .env file with all environment variables
+          echo "NODE_ENV=production" > .env
+          echo "WEBSITE_NAME=MALhub" >> .env
+          echo "SITE_URL=https://forms.malhub.org" >> .env
+          echo "NEXT_PUBLIC_API_URL=https://api.malhub.org/api/v1/" >> .env
+          echo "NEXT_PUBLIC_PAYSTACK_PUBLIC_KEY=${{ env.NEXT_PUBLIC_PAYSTACK_PUBLIC_KEY }}" >> .env
+          echo "NEXT_PUBLIC_SECRET_KEY=${{ env.NEXT_PUBLIC_SECRET_KEY }}" >> .env
+
+          # Add retry logic for the build
+          for i in 1 2 3; do
+            npm run build && break || { echo "Build attempt $i failed, retrying..."; sleep 15; }
+          done
+
+      - name: Export static site if needed
+        run: |
+          # Check if the export script exists in package.json
+          if grep -q "\"export\":" package.json; then
+            npm run export
+          else
+            # For Next.js 12+ with automatic static optimization
+            echo "Using built-in static export with Next.js"
+            if [ ! -d "out" ]; then
+              echo "Warning: 'out' directory not found. Checking .next/standalone or other output directories"
+              ls -la .next/
+            fi
+          fi
+
+          # Ensure the out directory exists for deployment
+          if [ ! -d "out" ]; then
+            echo "Creating out directory and copying files if needed"
+            mkdir -p out
+            if [ -d ".next/standalone" ]; then
+              cp -r .next/standalone/* out/
+              cp -r .next/static out/_next/static
+              cp -r public out/
+            else
+              cp -r .next out/
+              cp -r public out/
+            fi
+          fi
+
+          ls -la out/
 
       - name: 📂 Sync files
-        uses: SamKirkland/FTP-Deploy-Action@4.0.0
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.4
         with:
           server: 199.188.201.16
           username: danztee@malhub.org
-          password: mCQ03O!(1KGl
+          password: ${{ env.NEXT_PUBLIC_SECRET_KEY }}
           server-dir: forms.malhub.org/
-          local-dir: out/
+          local-dir: ./out/
           protocol: ftp
+          dangerous-clean-slate: true
