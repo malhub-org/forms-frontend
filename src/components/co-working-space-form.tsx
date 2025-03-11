@@ -26,6 +26,7 @@ import { useToast } from "@/hooks/use-toast";
 import { generateToken } from "@/lib/utils";
 import { formSchemaCoWorkingSpace } from "@/validators";
 import { useState } from "react";
+import Link from "next/link";
 
 export default function CoWorkingSpaceForm() {
   const { toast } = useToast();
@@ -205,6 +206,27 @@ export default function CoWorkingSpaceForm() {
           <Button type="submit" className="w-full" size="lg" disabled={loading}>
             {loading ? "Booking..." : "Book Space"}
           </Button>
+
+          <p className="text-sm lg:w-[500px] mx-auto text-center">
+            By clicking book space you agree to our{" "}
+            <Link
+              href="https://malhub.org/term-and-condition/"
+              target="_blank"
+              rel="noreferrer noopener"
+              className="text-[var(--primary)] hover:underline font-semibold"
+            >
+              Terms of Service
+            </Link>{" "}
+            and{" "}
+            <Link
+              href="https://malhub.org/privacy-policy/"
+              target="_blank"
+              rel="noreferrer noopener"
+              className="text-[var(--primary)] hover:underline font-semibold"
+            >
+              Privacy Policy
+            </Link>
+          </p>
         </form>
       </Form>
     </motion.div>

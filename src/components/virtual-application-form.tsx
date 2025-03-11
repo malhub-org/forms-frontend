@@ -28,6 +28,7 @@ import { useEffect, useState } from "react";
 // import { usePaystackPayment } from "react-paystack";
 import { generateToken } from "@/lib/utils";
 import Swal from "sweetalert2";
+import Link from "next/link";
 
 interface CustomField {
   display_name: string;
@@ -261,7 +262,10 @@ export default function VirtualApplicationForm() {
                 <FormItem>
                   <FormLabel>Location</FormLabel>
                   <FormControl>
-                    <Input placeholder="Where are you located" {...field} />
+                    <Input
+                      placeholder="e.g., Ilorin, Lagos, or Abuja"
+                      {...field}
+                    />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -399,6 +403,27 @@ export default function VirtualApplicationForm() {
           <Button type="submit" className="w-full" size="lg" disabled={loading}>
             {loading ? "Submitting..." : "Proceed to Pay"}
           </Button>
+
+          <p className="text-sm lg:w-[500px] mx-auto text-center">
+            By clicking proceed you agree to our{" "}
+            <Link
+              href="https://malhub.org/term-and-condition/"
+              target="_blank"
+              rel="noreferrer noopener"
+              className="text-[var(--primary)] hover:underline font-semibold"
+            >
+              Terms of Service
+            </Link>{" "}
+            and{" "}
+            <Link
+              href="https://malhub.org/privacy-policy/"
+              target="_blank"
+              rel="noreferrer noopener"
+              className="text-[var(--primary)] hover:underline font-semibold"
+            >
+              Privacy Policy
+            </Link>
+          </p>
         </form>
       </Form>
     </motion.div>
