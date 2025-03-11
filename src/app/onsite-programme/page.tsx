@@ -1,5 +1,5 @@
-import OnsiteApplicationForm from "../../components/onsite-application-form";
-import InfoSection from "../../components/info-section";
+import OnsiteApplicationForm from "@/components/onsite-application-form";
+import InfoSection from "@/components/info-section";
 
 const Page = () => {
   return (

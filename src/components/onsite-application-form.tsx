@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { useForm } from "react-hook-form";
 import * as z from "zod";
 
-import { Button } from "../components/ui/button";
+import { Button } from "@/components/ui/button";
 import {
   Form,
   FormControl,
@@ -13,18 +13,18 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from "../components/ui/form";
-import { Input } from "../components/ui/input";
+} from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "../components/ui/select";
-import { useToast } from "../hooks/use-toast";
-import { generateToken } from "../lib/utils";
-import { formSchemaOnsite } from "../validators";
+} from "@/components/ui/select";
+import { useToast } from "@/hooks/use-toast";
+import { generateToken } from "@/lib/utils";
+import { formSchemaOnsite } from "@/validators";
 import { useState } from "react";
 
 export default function OnsiteApplicationForm() {

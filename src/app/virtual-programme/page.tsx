@@ -1,5 +1,5 @@
-import InfoSection from "../../components/info-section";
-import VirtualApplicationForm from "../../components/virtual-application-form";
+import InfoSection from "@/components/info-section";
+import VirtualApplicationForm from "@/components/virtual-application-form";
 
 const Page = () => {
   return (
