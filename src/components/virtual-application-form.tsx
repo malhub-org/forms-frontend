@@ -134,7 +134,7 @@ export default function VirtualApplicationForm() {
       const token = generateToken("virtual-456");
 
       const response = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL}/virtual-applications`,
+        `${process.env.NEXT_PUBLIC_API_URL}virtual-applications`,
         {
           method: "POST",
           headers: {

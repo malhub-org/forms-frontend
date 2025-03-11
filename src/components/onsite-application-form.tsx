@@ -52,7 +52,7 @@ export default function OnsiteApplicationForm() {
       const token = generateToken("onsite-123");
 
       const response = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL}/onsite-applications`,
+        `${process.env.NEXT_PUBLIC_API_URL}onsite-applications`,
         {
           method: "POST",
           headers: {

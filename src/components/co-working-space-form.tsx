@@ -50,7 +50,7 @@ export default function CoWorkingSpaceForm() {
       const token = generateToken("work-space-789");
 
       const response = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL}/workspaces`,
+        `${process.env.NEXT_PUBLIC_API_URL}workspaces`,
         {
           method: "POST",
           headers: {
