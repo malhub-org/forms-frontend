@@ -412,7 +412,7 @@ export default function VirtualApplicationForm() {
               rel="noreferrer noopener"
               className="text-[var(--primary)] hover:underline font-semibold"
             >
-              Terms of Service
+              Terms and Conditions
             </Link>{" "}
             and{" "}
             <Link
