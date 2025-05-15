@@ -191,23 +191,40 @@ export default function OnsiteApplicationForm() {
                       <SelectValue placeholder="Select an option" />
                     </SelectTrigger>
                   </FormControl>
-                  <SelectContent>
-                    <SelectItem value="school_grad_uni_prep">
+                  <SelectContent className="max-w-[350px] lg:max-w-full">
+                    <SelectItem
+                      value="school_grad_uni_prep"
+                      className="whitespace-normal"
+                    >
                       School graduates looking for University Preparations
                     </SelectItem>
-                    <SelectItem value="school_grad_career_prep">
+                    <SelectItem
+                      value="school_grad_career_prep"
+                      className="whitespace-normal"
+                    >
                       School graduates looking for Career Preparations
                     </SelectItem>
-                    <SelectItem value="uni_grad_career_enrichment">
+                    <SelectItem
+                      value="uni_grad_career_enrichment"
+                      className="whitespace-normal"
+                    >
                       University graduates looking for Career Enrichment
                     </SelectItem>
-                    <SelectItem value="non_tech_switch">
+                    <SelectItem
+                      value="non_tech_switch"
+                      className="whitespace-normal"
+                    >
                       Non-tech workers want to switch career
                     </SelectItem>
-                    <SelectItem value="tech_advance">
+                    <SelectItem
+                      value="tech_advance"
+                      className="whitespace-normal"
+                    >
                       Tech workers want to advance career
                     </SelectItem>
-                    <SelectItem value="other">Other</SelectItem>
+                    <SelectItem value="other" className="whitespace-normal">
+                      Other
+                    </SelectItem>
                   </SelectContent>
                 </Select>
                 <FormMessage />
@@ -226,23 +243,47 @@ export default function OnsiteApplicationForm() {
                       <SelectValue placeholder="Select a course" />
                     </SelectTrigger>
                   </FormControl>
-                  <SelectContent>
-                    <SelectItem value="cybersecurity">Cybersecurity</SelectItem>
-                    <SelectItem value="frontend">
+                  <SelectContent className="max-w-[350px] lg:max-w-full">
+                    <SelectItem
+                      value="cybersecurity"
+                      className="whitespace-normal"
+                    >
+                      Cybersecurity
+                    </SelectItem>
+                    <SelectItem value="frontend" className="whitespace-normal">
                       Frontend Development
                     </SelectItem>
-                    <SelectItem value="data_analysis">Data Analysis</SelectItem>
-                    <SelectItem value="backend">Backend Development</SelectItem>
-                    <SelectItem value="fullstack_python">
+                    <SelectItem
+                      value="data_analysis"
+                      className="whitespace-normal"
+                    >
+                      Data Analysis
+                    </SelectItem>
+                    <SelectItem value="backend" className="whitespace-normal">
+                      Backend Development
+                    </SelectItem>
+                    <SelectItem
+                      value="fullstack_python"
+                      className="whitespace-normal"
+                    >
                       Full Stack Development (Python)
                     </SelectItem>
-                    <SelectItem value="fullstack_nodejs">
+                    <SelectItem
+                      value="fullstack_nodejs"
+                      className="whitespace-normal"
+                    >
                       Full Stack Development (NodeJs)
                     </SelectItem>
-                    <SelectItem value="product_design">
+                    <SelectItem
+                      value="product_design"
+                      className="whitespace-normal"
+                    >
                       Product Design (UIUX)
                     </SelectItem>
-                    <SelectItem value="product_management">
+                    <SelectItem
+                      value="product_management"
+                      className="whitespace-normal"
+                    >
                       Product Management
                     </SelectItem>
                   </SelectContent>
@@ -263,14 +304,28 @@ export default function OnsiteApplicationForm() {
                       <SelectValue placeholder="Select an option" />
                     </SelectTrigger>
                   </FormControl>
-                  <SelectContent>
-                    <SelectItem value="whatsapp">WhatsApp</SelectItem>
-                    <SelectItem value="instagram">Instagram</SelectItem>
-                    <SelectItem value="twitter">Twitter</SelectItem>
-                    <SelectItem value="linkedin">LinkedIn</SelectItem>
-                    <SelectItem value="google">Google Search</SelectItem>
-                    <SelectItem value="referral">Referral</SelectItem>
-                    <SelectItem value="other">Other</SelectItem>
+                  <SelectContent className="max-w-[350px] lg:max-w-full">
+                    <SelectItem value="whatsapp" className="whitespace-normal">
+                      WhatsApp
+                    </SelectItem>
+                    <SelectItem value="instagram" className="whitespace-normal">
+                      Instagram
+                    </SelectItem>
+                    <SelectItem value="twitter" className="whitespace-normal">
+                      Twitter
+                    </SelectItem>
+                    <SelectItem value="linkedin" className="whitespace-normal">
+                      LinkedIn
+                    </SelectItem>
+                    <SelectItem value="google" className="whitespace-normal">
+                      Google Search
+                    </SelectItem>
+                    <SelectItem value="referral" className="whitespace-normal">
+                      Referral
+                    </SelectItem>
+                    <SelectItem value="other" className="whitespace-normal">
+                      Other
+                    </SelectItem>
                   </SelectContent>
                 </Select>
                 <FormMessage />

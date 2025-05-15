@@ -284,23 +284,40 @@ export default function VirtualApplicationForm() {
                       <SelectValue placeholder="Select an option" />
                     </SelectTrigger>
                   </FormControl>
-                  <SelectContent>
-                    <SelectItem value="school_grad_uni_prep">
+                  <SelectContent className="max-w-[350px] lg:max-w-full">
+                    <SelectItem
+                      value="school_grad_uni_prep"
+                      className="whitespace-normal"
+                    >
                       School graduates looking for University Preparations
                     </SelectItem>
-                    <SelectItem value="school_grad_career_prep">
+                    <SelectItem
+                      value="school_grad_career_prep"
+                      className="whitespace-normal"
+                    >
                       School graduates looking for Career Preparations
                     </SelectItem>
-                    <SelectItem value="uni_grad_career_enrichment">
+                    <SelectItem
+                      value="uni_grad_career_enrichment"
+                      className="whitespace-normal"
+                    >
                       University graduates looking for Career Enrichment
                     </SelectItem>
-                    <SelectItem value="non_tech_switch">
+                    <SelectItem
+                      value="non_tech_switch"
+                      className="whitespace-normal"
+                    >
                       Non-tech workers want to switch career
                     </SelectItem>
-                    <SelectItem value="tech_advance">
+                    <SelectItem
+                      value="tech_advance"
+                      className="whitespace-normal"
+                    >
                       Tech workers want to advance career
                     </SelectItem>
-                    <SelectItem value="other">Other</SelectItem>
+                    <SelectItem value="other" className="whitespace-normal">
+                      Other
+                    </SelectItem>
                   </SelectContent>
                 </Select>
                 <FormMessage />
@@ -319,22 +336,47 @@ export default function VirtualApplicationForm() {
                       <SelectValue placeholder="Select a course" />
                     </SelectTrigger>
                   </FormControl>
-                  <SelectContent>
-                    <SelectItem value="frontend_coding">
+                  <SelectContent className="max-w-[350px] lg:max-w-full">
+                    <SelectItem
+                      value="frontend_coding"
+                      className="whitespace-normal"
+                    >
                       Frontend Coding
                     </SelectItem>
-                    <SelectItem value="backend_web_developer">
+                    <SelectItem
+                      value="backend_web_developer"
+                      className="whitespace-normal"
+                    >
                       Backend Web Developer
                     </SelectItem>
-                    <SelectItem value="ui_ux_design">UI/UX Design</SelectItem>
-                    <SelectItem value="data_analytics">
+                    <SelectItem
+                      value="ui_ux_design"
+                      className="whitespace-normal"
+                    >
+                      UI/UX Design
+                    </SelectItem>
+                    <SelectItem
+                      value="data_analytics"
+                      className="whitespace-normal"
+                    >
                       Data Analytics
                     </SelectItem>
-                    <SelectItem value="product_management">
+                    <SelectItem
+                      value="product_management"
+                      className="whitespace-normal"
+                    >
                       Product Management
                     </SelectItem>
-                    <SelectItem value="cybersecurity">Cybersecurity</SelectItem>
-                    <SelectItem value="technical_writing">
+                    <SelectItem
+                      value="cybersecurity"
+                      className="whitespace-normal"
+                    >
+                      Cybersecurity
+                    </SelectItem>
+                    <SelectItem
+                      value="technical_writing"
+                      className="whitespace-normal"
+                    >
                       Technical Writing
                     </SelectItem>
                   </SelectContent>
@@ -355,17 +397,26 @@ export default function VirtualApplicationForm() {
                       <SelectValue placeholder="Select a time slot" />
                     </SelectTrigger>
                   </FormControl>
-                  <SelectContent>
-                    <SelectItem value="morning_10am_12pm">
+                  <SelectContent className="max-w-[350px] lg:max-w-full">
+                    <SelectItem
+                      value="morning_10am_12pm"
+                      className="whitespace-normal"
+                    >
                       Morning - 10:00 AM - 12:00 PM WAT
                     </SelectItem>
                     <SelectItem value="afternoon_1pm_3pm">
                       Afternoon - 01:00 PM - 03:00 PM WAT
                     </SelectItem>
-                    <SelectItem value="evening_5pm_7pm">
+                    <SelectItem
+                      value="evening_5pm_7pm"
+                      className="whitespace-normal"
+                    >
                       Evening - 5:00 PM - 7:00 PM WAT
                     </SelectItem>
-                    <SelectItem value="evening_7pm_9pm">
+                    <SelectItem
+                      value="evening_7pm_9pm"
+                      className="whitespace-normal"
+                    >
                       Evening - 7:00 PM - 9:00 PM WAT
                     </SelectItem>
                   </SelectContent>
@@ -386,14 +437,25 @@ export default function VirtualApplicationForm() {
                       <SelectValue placeholder="Select an option" />
                     </SelectTrigger>
                   </FormControl>
-                  <SelectContent>
-                    <SelectItem value="whatsapp">WhatsApp</SelectItem>
-                    <SelectItem value="instagram">Instagram</SelectItem>
-                    <SelectItem value="twitter">Twitter</SelectItem>
-                    <SelectItem value="linkedin">LinkedIn</SelectItem>
-                    <SelectItem value="google">Google Search</SelectItem>
-                    <SelectItem value="referral">Referral</SelectItem>
-                    <SelectItem value="other">Other</SelectItem>
+                  <SelectContent className="max-w-[350px] lg:max-w-full">
+                    <SelectItem value="whatsapp" className="whitespace-normal">
+                      WhatsApp
+                    </SelectItem>
+                    <SelectItem value="instagram" className="whitespace-normal">
+                      Instagram
+                    </SelectItem>
+                    <SelectItem value="twitter" className="whitespace-normal">
+                      Twitter
+                    </SelectItem>
+                    <SelectItem value="linkedin" className="whitespace-normal">
+                      LinkedIn
+                    </SelectItem>
+                    <SelectItem value="google" className="whitespace-normal">
+                      Google
+                    </SelectItem>
+                    <SelectItem value="other" className="whitespace-normal">
+                      Other
+                    </SelectItem>
                   </SelectContent>
                 </Select>
                 <FormMessage />
