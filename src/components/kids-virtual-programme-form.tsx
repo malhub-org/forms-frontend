@@ -22,13 +22,14 @@ import {
   SelectValue,
 } from "./ui/select";
 import { useToast } from "@/hooks/use-toast";
-import { Child, KidsVirtualProgrammeApplication } from "@/types/application";
+import { KidsVirtualProgrammeApplication } from "@/types/application";
 import { kidsVirtualProgrammeSchema } from "@/validators";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { generateToken } from "@/lib/utils";
 import { PaystackConfig } from "@/types/paystack";
 import Swal from "sweetalert2";
+import { motion } from "framer-motion";
 
 export default function KidsVirtualProgrammeForm() {
   const { toast } = useToast();
@@ -205,13 +206,25 @@ export default function KidsVirtualProgrammeForm() {
   }, [watchNumberOfChildren, fields.length, append, remove]);
 
   return (
-    <div className="p-4 lg:p-8 max-w-4xl mx-auto">
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold mb-4">
-          Kids Virtual Programme Application
-        </h1>
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5 }}
+      className="overflow-scroll p-6 lg:p-12"
+    >
+      <div className="mb-12">
+        <div>
+          <h1 className="text-2xl lg:text-3xl font-bold text-foreground">
+            Kids Virtual Programme Application
+          </h1>
 
-        <div className="bg-yellow-50 p-4 rounded-lg mb-6">
+          <p className="text-sm text-gray-500 mt-3">
+            Start your child's exciting journey into the world of technology and
+            coding.
+          </p>
+        </div>
+
+        <div className="bg-yellow-50 p-4 rounded-lg mt-4">
           <h2 className="font-semibold mb-2">
             Please Read Before Filling the Form
           </h2>
@@ -487,6 +500,6 @@ export default function KidsVirtualProgrammeForm() {
           </Button>
         </form>
       </Form>
-    </div>
+    </motion.div>
   );
 }
