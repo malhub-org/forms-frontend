@@ -7,13 +7,18 @@ const KidsImportantRead = ({ type }: { type: "virtual" | "physical" }) => {
         Please Read Before Filling the Form
       </h2>
       <p className="mb-2">
-        To join the physical class you will need the following:
+        To join the {type === "physical" ? "physical" : "virtual"} class you
+        will need the following:
       </p>
       <ul className="list-disc pl-5 mb-4">
         <li>Laptop or desktop with webcam and headphones</li>
-        <li>Google Meet app</li>
-        <li>Fast Internet Connection (4G recommended)</li>
-        <li>Distraction-free area for your kids</li>
+        {type === "virtual" && (
+          <>
+            <li>Google Meet app</li>
+            <li>Fast Internet Connection (4G recommended)</li>
+            <li>Distraction-free area for your kids</li>
+          </>
+        )}
       </ul>
       <p className="mb-2">
         Monthly Tuition is {type === "physical" ? "₦30,000" : "₦25,000"} for one
