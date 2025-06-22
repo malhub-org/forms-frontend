@@ -25,30 +25,11 @@ import {
 import { useToast } from "@/hooks/use-toast";
 import { formSchemaVirtual } from "@/validators";
 import { useEffect, useState } from "react";
-// import { usePaystackPayment } from "react-paystack";
 import { generateToken } from "@/lib/utils";
 import Swal from "sweetalert2";
 import Link from "next/link";
-
-interface CustomField {
-  display_name: string;
-  value: string;
-  variable_name: string;
-}
-
-interface Metadata {
-  custom_fields: CustomField[];
-}
-
-interface PaystackConfig {
-  reference: string;
-  email: string;
-  firstName: string;
-  lastName: string;
-  amount: number; // Amount in kobo (NGN)
-  key: string;
-  metadata: Metadata;
-}
+import { PaystackConfig } from "@/types/paystack";
+import { Checkbox } from "./ui/checkbox";
 
 export default function VirtualApplicationForm() {
   const { toast } = useToast();
@@ -66,6 +47,7 @@ export default function VirtualApplicationForm() {
       course: "" as unknown as undefined,
       time: "" as unknown as undefined,
       source: "" as unknown as undefined,
+      agreeToTerms: false,
     },
   });
 
@@ -162,6 +144,11 @@ export default function VirtualApplicationForm() {
               display_name: "applicationId",
               value: applicationId,
               variable_name: "applicationId",
+            },
+            {
+              display_name: "applicationType",
+              value: "virtual",
+              variable_name: "applicationType",
             },
           ],
         },
@@ -462,30 +449,47 @@ export default function VirtualApplicationForm() {
               </FormItem>
             )}
           />
+
+          <FormField
+            control={form.control}
+            name="agreeToTerms"
+            render={({ field }) => (
+              <FormItem className="flex flex-row items-start space-x-3 space-y-0">
+                <FormControl>
+                  <Checkbox
+                    checked={field.value}
+                    onCheckedChange={field.onChange}
+                  />
+                </FormControl>
+                <div className="space-y-1 leading-none">
+                  <FormLabel>
+                    I have read and agree to the{" "}
+                    <Link
+                      href="https://malhub.org/term-and-condition/"
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="text-[var(--primary)] hover:underline font-semibold"
+                    >
+                      Terms and Conditions
+                    </Link>{" "}
+                    and{" "}
+                    <Link
+                      href="https://malhub.org/privacy-policy/"
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="text-[var(--primary)] hover:underline font-semibold"
+                    >
+                      Privacy Policy
+                    </Link>
+                  </FormLabel>
+                </div>
+              </FormItem>
+            )}
+          />
+
           <Button type="submit" className="w-full" size="lg" disabled={loading}>
             {loading ? "Submitting..." : "Proceed to Pay"}
           </Button>
-
-          <p className="text-sm lg:w-[500px] mx-auto text-center">
-            By clicking proceed you agree to our{" "}
-            <Link
-              href="https://malhub.org/term-and-condition/"
-              target="_blank"
-              rel="noreferrer noopener"
-              className="text-[var(--primary)] hover:underline font-semibold"
-            >
-              Terms and Conditions
-            </Link>{" "}
-            and{" "}
-            <Link
-              href="https://malhub.org/privacy-policy/"
-              target="_blank"
-              rel="noreferrer noopener"
-              className="text-[var(--primary)] hover:underline font-semibold"
-            >
-              Privacy Policy
-            </Link>
-          </p>
         </form>
       </Form>
     </motion.div>

@@ -6,6 +6,7 @@ import space from "@/public/space.png";
 
 import logo from "@/public/white-logo.png";
 import { usePathname } from "next/navigation";
+import Link from "next/link";
 
 export default function InfoSection() {
   const pathname = usePathname();
@@ -13,7 +14,14 @@ export default function InfoSection() {
   return (
     <div className="bg-primary text-white h-full">
       <div className="p-4 lg:p-8">
-        <Image src={logo} className="w-[150px]" alt="logo" />
+        <Link
+          href="https://malhub.org/"
+          className="cursor-pointer"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <Image src={logo} className="w-[150px]" alt="logo" />
+        </Link>
 
         <div className="mt-10">
           <div className="flex flex-col justify-center items-center gap-8">
