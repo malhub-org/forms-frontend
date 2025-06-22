@@ -27,6 +27,7 @@ import { generateToken } from "@/lib/utils";
 import { formSchemaOnsite } from "@/validators";
 import { useState } from "react";
 import Link from "next/link";
+import { Checkbox } from "./ui/checkbox";
 
 export default function OnsiteApplicationForm() {
   const { toast } = useToast();
@@ -332,30 +333,47 @@ export default function OnsiteApplicationForm() {
               </FormItem>
             )}
           />
+
+          <FormField
+            control={form.control}
+            name="agreeToTerms"
+            render={({ field }) => (
+              <FormItem className="flex flex-row items-start space-x-3 space-y-0">
+                <FormControl>
+                  <Checkbox
+                    checked={field.value}
+                    onCheckedChange={field.onChange}
+                  />
+                </FormControl>
+                <div className="space-y-1 leading-none">
+                  <FormLabel>
+                    I have read and agree to the{" "}
+                    <Link
+                      href="https://malhub.org/term-and-condition/"
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="text-[var(--primary)] hover:underline font-semibold"
+                    >
+                      Terms and Conditions
+                    </Link>{" "}
+                    and{" "}
+                    <Link
+                      href="https://malhub.org/privacy-policy/"
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="text-[var(--primary)] hover:underline font-semibold"
+                    >
+                      Privacy Policy
+                    </Link>
+                  </FormLabel>
+                </div>
+              </FormItem>
+            )}
+          />
+
           <Button type="submit" className="w-full" size="lg" disabled={loading}>
             {loading ? "Submitting..." : "Submit Application"}
           </Button>
-
-          <p className="text-sm lg:w-[500px] mx-auto text-center">
-            By clicking submit you agree to our{" "}
-            <Link
-              href="https://malhub.org/term-and-condition/"
-              target="_blank"
-              rel="noreferrer noopener"
-              className="text-[var(--primary)] hover:underline font-semibold"
-            >
-              Terms and Conditions
-            </Link>{" "}
-            and{" "}
-            <Link
-              href="https://malhub.org/privacy-policy/"
-              target="_blank"
-              rel="noreferrer noopener"
-              className="text-[var(--primary)] hover:underline font-semibold"
-            >
-              Privacy Policy
-            </Link>
-          </p>
         </form>
       </Form>
     </motion.div>
