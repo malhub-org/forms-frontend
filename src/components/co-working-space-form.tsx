@@ -27,6 +27,7 @@ import { generateToken } from "@/lib/utils";
 import { formSchemaCoWorkingSpace } from "@/validators";
 import { useState } from "react";
 import Link from "next/link";
+import { Checkbox } from "./ui/checkbox";
 
 export default function CoWorkingSpaceForm() {
   const { toast } = useToast();
@@ -41,6 +42,7 @@ export default function CoWorkingSpaceForm() {
       phone: "",
       officeType: "" as unknown as undefined,
       duration: "" as unknown as undefined,
+      agreeToTerms: false,
     },
   });
 
@@ -74,6 +76,7 @@ export default function CoWorkingSpaceForm() {
       });
 
       form.reset();
+      window.location.reload();
     } catch (error) {
       console.log(error);
       toast({
@@ -203,30 +206,47 @@ export default function CoWorkingSpaceForm() {
               </FormItem>
             )}
           />
+
+          <FormField
+            control={form.control}
+            name="agreeToTerms"
+            render={({ field }) => (
+              <FormItem className="flex flex-row items-start space-x-3 space-y-0">
+                <FormControl>
+                  <Checkbox
+                    checked={field.value}
+                    onCheckedChange={field.onChange}
+                  />
+                </FormControl>
+                <div className="space-y-1 leading-none">
+                  <FormLabel>
+                    I have read and agree to the{" "}
+                    <Link
+                      href="https://malhub.org/term-and-condition/"
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="text-[var(--primary)] hover:underline font-semibold"
+                    >
+                      Terms and Conditions
+                    </Link>{" "}
+                    and{" "}
+                    <Link
+                      href="https://malhub.org/privacy-policy/"
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="text-[var(--primary)] hover:underline font-semibold"
+                    >
+                      Privacy Policy
+                    </Link>
+                  </FormLabel>
+                </div>
+              </FormItem>
+            )}
+          />
+
           <Button type="submit" className="w-full" size="lg" disabled={loading}>
             {loading ? "Booking..." : "Book Space"}
           </Button>
-
-          <p className="text-sm lg:w-[500px] mx-auto text-center">
-            By clicking book space you agree to our{" "}
-            <Link
-              href="https://malhub.org/term-and-condition/"
-              target="_blank"
-              rel="noreferrer noopener"
-              className="text-[var(--primary)] hover:underline font-semibold"
-            >
-              Terms and Conditions
-            </Link>{" "}
-            and{" "}
-            <Link
-              href="https://malhub.org/privacy-policy/"
-              target="_blank"
-              rel="noreferrer noopener"
-              className="text-[var(--primary)] hover:underline font-semibold"
-            >
-              Privacy Policy
-            </Link>
-          </p>
         </form>
       </Form>
     </motion.div>

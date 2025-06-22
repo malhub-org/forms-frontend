@@ -92,6 +92,12 @@ export default function VirtualApplicationForm() {
           title: "Payment Successful!",
           text: "Thank you for your payment! We'd get in touch with you soon.",
           focusConfirm: false,
+          confirmButtonText: "OK",
+          allowOutsideClick: false,
+        }).then((result) => {
+          if (result.isConfirmed) {
+            window.location.reload();
+          }
         });
 
         form.reset();

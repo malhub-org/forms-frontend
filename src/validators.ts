@@ -173,6 +173,9 @@ export const formSchemaCoWorkingSpace = z.object({
       message: "Please select an option.",
     }),
   }),
+  agreeToTerms: z.boolean().refine((val) => val === true, {
+    message: "You must agree to the terms and conditions",
+  }),
 });
 
 const childSchema = z.object({
