@@ -37,3 +37,20 @@ export type KidsVirtualProgrammeApplication = {
   agreeToTerms: boolean;
   confirmChildAge: boolean;
 };
+
+export type PhysicalChild = {
+  fullName: string;
+  age: string;
+  gender: "male" | "female";
+};
+
+export type KidsPhysicalProgrammeApplication = {
+  parentFullName: string;
+  parentEmail: string;
+  parentMobileNumber: string;
+  cityOfResidence: string;
+  numberOfChildren: "1" | "2" | "3" | "4" | "5";
+  children: PhysicalChild[];
+  agreeToTerms: boolean;
+  confirmChildAge: boolean;
+};

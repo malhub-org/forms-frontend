@@ -180,7 +180,10 @@ export const formSchemaCoWorkingSpace = z.object({
 
 const childSchema = z.object({
   fullName: z.string().min(1, "Child's full name is required"),
-  age: z.string().min(1, "Child's age is required"),
+  age: z
+    .string()
+    .min(1, "Child's age is required")
+    .refine((val) => parseInt(val) >= 6, "Child must be at least 6 years old"),
   gender: z.enum(["male", "female"], {
     required_error: "Please select the child's gender",
   }),
@@ -203,5 +206,33 @@ export const kidsVirtualProgrammeSchema = z.object({
   }),
   confirmChildAge: z.boolean().refine((val) => val === true, {
     message: "You must confirm that your children are at least 6 years old",
+  }),
+});
+
+const physicalChildSchema = z.object({
+  fullName: z.string().min(1, "Child's full name is required"),
+  age: z
+    .string()
+    .min(1, "Child's age is required")
+    .refine((val) => parseInt(val) >= 5, "Child must be at least 5 years old"),
+  gender: z.enum(["male", "female"], {
+    required_error: "Please select the child's gender",
+  }),
+});
+
+export const kidsPhysicalProgrammeSchema = z.object({
+  parentFullName: z.string().min(1, "Parent's full name is required"),
+  parentEmail: z.string().email("Invalid email address"),
+  parentMobileNumber: z.string().min(1, "Parent's mobile number is required"),
+  cityOfResidence: z.string().min(1, "City of residence is required"),
+  numberOfChildren: z.enum(["1", "2", "3", "4", "5"], {
+    required_error: "Please select the number of children",
+  }),
+  children: z.array(physicalChildSchema),
+  agreeToTerms: z.boolean().refine((val) => val === true, {
+    message: "You must agree to the terms and conditions",
+  }),
+  confirmChildAge: z.boolean().refine((val) => val === true, {
+    message: "You must confirm that your children are at least 5 years old",
   }),
 });

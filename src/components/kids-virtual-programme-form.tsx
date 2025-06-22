@@ -30,6 +30,7 @@ import { generateToken } from "@/lib/utils";
 import { PaystackConfig } from "@/types/paystack";
 import Swal from "sweetalert2";
 import { motion } from "framer-motion";
+import KidsImportantRead from "./kids-important-read";
 
 export default function KidsVirtualProgrammeForm() {
   const { toast } = useToast();
@@ -219,29 +220,12 @@ export default function KidsVirtualProgrammeForm() {
           </h1>
 
           <p className="text-sm text-gray-500 mt-3">
-            Start your child's exciting journey into the world of technology and
-            coding.
+            Start your child&apos;s exciting journey into the world of
+            technology and coding.
           </p>
         </div>
 
-        <div className="bg-yellow-50 p-4 rounded-lg mt-4">
-          <h2 className="font-semibold mb-2">
-            Please Read Before Filling the Form
-          </h2>
-          <p className="mb-2">
-            To join the online class you will need the following:
-          </p>
-          <ul className="list-disc pl-5 mb-4">
-            <li>Laptop or desktop with webcam and headphones</li>
-            <li>Google Meet app</li>
-            <li>Fast Internet Connection (4G recommended)</li>
-            <li>Distraction-free area for your kids</li>
-          </ul>
-          <p className="mb-2">
-            Monthly Tuition is ₦25,000 for one child. If you have more than one
-            child, you enjoy sibling discount - each child pays ₦23,500.
-          </p>
-        </div>
+        <KidsImportantRead type="virtual" />
       </div>
 
       <Form {...form}>
@@ -251,7 +235,7 @@ export default function KidsVirtualProgrammeForm() {
             name="parentFullName"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Parent's Full Name</FormLabel>
+                <FormLabel>Parent&apos;s Full Name</FormLabel>
                 <FormControl>
                   <Input {...field} />
                 </FormControl>
@@ -265,7 +249,7 @@ export default function KidsVirtualProgrammeForm() {
             name="parentEmail"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Parent's Email</FormLabel>
+                <FormLabel>Parent&apos;s Email</FormLabel>
                 <FormControl>
                   <Input type="email" {...field} />
                 </FormControl>
@@ -279,7 +263,7 @@ export default function KidsVirtualProgrammeForm() {
             name="parentMobileNumber"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Parent's Mobile Number</FormLabel>
+                <FormLabel>Parent&apos;s Mobile Number</FormLabel>
                 <FormControl>
                   <Input type="tel" {...field} />
                 </FormControl>
@@ -368,8 +352,8 @@ export default function KidsVirtualProgrammeForm() {
           <div className="space-y-4">
             <h3 className="font-semibold">Child/Children Details</h3>
             <p className="text-sm text-gray-500">
-              Please fill in the child's name exactly as you would want it to
-              appear on their certificate
+              Please fill in the child&apos;s name exactly as you would want it
+              to appear on their certificate
             </p>
 
             {fields.map((field, index) => (
@@ -379,7 +363,7 @@ export default function KidsVirtualProgrammeForm() {
                   name={`children.${index}.fullName`}
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Child's Full Name</FormLabel>
+                      <FormLabel>Child&apos;s Full Name</FormLabel>
                       <FormControl>
                         <Input {...field} />
                       </FormControl>
@@ -407,7 +391,7 @@ export default function KidsVirtualProgrammeForm() {
                   name={`children.${index}.gender`}
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Child's Gender</FormLabel>
+                      <FormLabel>Child&apos;s Gender</FormLabel>
                       <FormControl>
                         <RadioGroup
                           onValueChange={field.onChange}
