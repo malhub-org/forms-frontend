@@ -56,7 +56,7 @@ export default function KidsPhysicalProgrammeForm() {
     setLoading(true);
 
     try {
-      const token = generateToken("kids-physical-101112");
+      const token = generateToken("kids-physical-131415");
 
       const response = await fetch(
         `${process.env.NEXT_PUBLIC_API_URL}kids-physical-applications`,
@@ -82,7 +82,10 @@ export default function KidsPhysicalProgrammeForm() {
       });
 
       form.reset();
-      window.location.reload();
+
+      setTimeout(() => {
+        window.location.reload();
+      }, 500);
     } catch (error) {
       console.log(error);
       toast({

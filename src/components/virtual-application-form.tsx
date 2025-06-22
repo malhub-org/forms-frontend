@@ -96,7 +96,9 @@ export default function VirtualApplicationForm() {
           allowOutsideClick: false,
         }).then((result) => {
           if (result.isConfirmed) {
-            window.location.reload();
+            setTimeout(() => {
+              window.location.reload();
+            }, 500);
           }
         });
 

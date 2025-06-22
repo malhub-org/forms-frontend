@@ -76,7 +76,9 @@ export default function CoWorkingSpaceForm() {
       });
 
       form.reset();
-      window.location.reload();
+      setTimeout(() => {
+        window.location.reload();
+      }, 500);
     } catch (error) {
       console.log(error);
       toast({
