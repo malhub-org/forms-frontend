@@ -56,7 +56,7 @@ export default function VirtualApplicationForm() {
     email: form.getValues().email,
     firstName: form.getValues().firstName,
     lastName: form.getValues().lastName,
-    amount: 9950000, // Amount in kobo (NGN)
+    amount: 7050000, // Amount in kobo (NGN)
     key: process.env.NEXT_PUBLIC_PAYSTACK_PUBLIC_KEY!,
     metadata: {
       custom_fields: [
