@@ -54,9 +54,9 @@ export default function KidsVirtualProgrammeForm() {
     const count = parseInt(numberOfChildren);
     // Amount in kobo (NGN)
     if (count === 1) {
-      return 25000 * 100; // ₦25,000 for one child
+      return 45000 * 100; // ₦45,000 for one child
     }
-    return count * (23500 * 100); // ₦23,500 per child for multiple children
+    return count * (44000 * 100); // ₦44,000 per child for multiple children
   };
 
   const config: PaystackConfig = {

@@ -15,15 +15,15 @@ const KidsImportantRead = ({ type }: { type: "virtual" | "physical" }) => {
         {type === "virtual" && (
           <>
             <li>Google Meet app</li>
-            <li>Fast Internet Connection (4G recommended)</li>
+            <li>Fast Internet Connection (5G recommended)</li>
             <li>Distraction-free area for your kids</li>
           </>
         )}
       </ul>
       <p className="mb-2">
-        Monthly Tuition is {type === "physical" ? "₦30,000" : "₦25,000"} for one
-        child. If you have more than one child, you enjoy sibling discount -
-        each child pays {type === "physical" ? "₦28,500" : "₦23,500"}.
+        12 weekends tuition is {type === "physical" ? "₦50,000" : "₦45,000"} for
+        one child. If you have more than one child, you enjoy sibling discount -
+        each child pays {type === "physical" ? "₦49,000" : "₦44,000"}.
       </p>
 
       {type === "physical" && (
