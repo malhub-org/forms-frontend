@@ -62,7 +62,7 @@ export default function OnsiteApplicationForm() {
             authorization: `Bearer ${token}`,
           },
           body: JSON.stringify(values),
-        }
+        },
       );
 
       const res = await response.json();
@@ -289,6 +289,12 @@ export default function OnsiteApplicationForm() {
                       className="whitespace-normal"
                     >
                       Product Management
+                    </SelectItem>
+                    <SelectItem
+                      value="ui_ux_design_no_code"
+                      className="whitespace-normal"
+                    >
+                      UI/UX Design & No-Code Development
                     </SelectItem>
                   </SelectContent>
                 </Select>

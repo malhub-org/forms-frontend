@@ -27,7 +27,7 @@ export const formSchemaVirtual = z.object({
       errorMap: () => ({
         message: "Please select an option.",
       }),
-    }
+    },
   ),
   location: z.string().min(2, {
     message: "Location must be at least 2 characters.",
@@ -45,7 +45,7 @@ export const formSchemaVirtual = z.object({
       errorMap: () => ({
         message: "Please select an option.",
       }),
-    }
+    },
   ),
   time: z.enum(
     [
@@ -58,7 +58,7 @@ export const formSchemaVirtual = z.object({
       errorMap: () => ({
         message: "Please select an option.",
       }),
-    }
+    },
   ),
   source: z.enum(
     [
@@ -74,7 +74,7 @@ export const formSchemaVirtual = z.object({
       errorMap: () => ({
         message: "Please select an option.",
       }),
-    }
+    },
   ),
   agreeToTerms: z.boolean().refine((val) => val === true, {
     message: "You must agree to the terms and conditions",
@@ -110,7 +110,7 @@ export const formSchemaOnsite = z.object({
       errorMap: () => ({
         message: "Please select an option.",
       }),
-    }
+    },
   ),
   course: z.enum(
     [
@@ -122,12 +122,13 @@ export const formSchemaOnsite = z.object({
       "fullstack_nodejs",
       "product_design",
       "product_management",
+      "ui_ux_design_no_code",
     ],
     {
       errorMap: () => ({
         message: "Please select an option.",
       }),
-    }
+    },
   ),
   source: z.enum(
     [
@@ -143,7 +144,7 @@ export const formSchemaOnsite = z.object({
       errorMap: () => ({
         message: "Please select an option.",
       }),
-    }
+    },
   ),
   agreeToTerms: z.boolean().refine((val) => val === true, {
     message: "You must agree to the terms and conditions",
