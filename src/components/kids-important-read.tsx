@@ -21,9 +21,9 @@ const KidsImportantRead = ({ type }: { type: "virtual" | "physical" }) => {
         )}
       </ul>
       <p className="mb-2">
-        12 weekends tuition is {type === "physical" ? "₦50,000" : "₦45,000"} for
+        12 weekends tuition is {type === "physical" ? "₦70,000" : "₦60,000"} for
         one child. If you have more than one child, you enjoy sibling discount -
-        each child pays {type === "physical" ? "₦49,000" : "₦44,000"}.
+        each child pays {type === "physical" ? "₦69,000" : "₦59,000"}.
       </p>
 
       {type === "physical" && (
