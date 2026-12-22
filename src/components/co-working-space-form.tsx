@@ -118,7 +118,7 @@ export default function CoWorkingSpaceForm() {
                 <FormItem>
                   <FormLabel>First Name</FormLabel>
                   <FormControl>
-                    <Input placeholder="Daniel" {...field} />
+                    <Input placeholder="Tunde" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -131,7 +131,7 @@ export default function CoWorkingSpaceForm() {
                 <FormItem>
                   <FormLabel>Last Name</FormLabel>
                   <FormControl>
-                    <Input placeholder="Olowoniyi" {...field} />
+                    <Input placeholder="Adeyemi" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -145,7 +145,7 @@ export default function CoWorkingSpaceForm() {
               <FormItem>
                 <FormLabel>Email Address</FormLabel>
                 <FormControl>
-                  <Input placeholder="daniel@example.com" {...field} />
+                  <Input placeholder="tunde.adeyemi@example.com" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
