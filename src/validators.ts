@@ -85,6 +85,7 @@ export const formSchemaOnsite = z.object({
   firstName: z.string().min(2, {
     message: "First name must be at least 2 characters.",
   }),
+  otherNames: z.string().trim().optional(),
   lastName: z.string().min(2, {
     message: "Last name must be at least 2 characters.",
   }),
@@ -93,6 +94,9 @@ export const formSchemaOnsite = z.object({
   }),
   phone: z.string().min(10, {
     message: "Please enter a valid phone number.",
+  }),
+  guarantorPhone: z.string().min(10, {
+    message: "Please enter a valid guarantor phone number.",
   }),
   location: z.string().min(2, {
     message: "Location must be at least 2 characters.",

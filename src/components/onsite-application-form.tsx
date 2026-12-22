@@ -37,9 +37,11 @@ export default function OnsiteApplicationForm() {
     resolver: zodResolver(formSchemaOnsite),
     defaultValues: {
       firstName: "",
+      otherNames: "",
       lastName: "",
       email: "",
       phone: "",
+      guarantorPhone: "",
       location: "",
       description: "" as unknown as undefined,
       course: "" as unknown as undefined,
@@ -111,7 +113,7 @@ export default function OnsiteApplicationForm() {
 
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <FormField
               control={form.control}
               name="firstName"
@@ -119,7 +121,20 @@ export default function OnsiteApplicationForm() {
                 <FormItem>
                   <FormLabel>First Name</FormLabel>
                   <FormControl>
-                    <Input placeholder="Daniel" {...field} />
+                    <Input placeholder="Tunde" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="otherNames"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Other Names</FormLabel>
+                  <FormControl>
+                    <Input placeholder="Oluwaseun" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -132,26 +147,13 @@ export default function OnsiteApplicationForm() {
                 <FormItem>
                   <FormLabel>Last Name</FormLabel>
                   <FormControl>
-                    <Input placeholder="Olowoniyi" {...field} />
+                    <Input placeholder="Adeyemi" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
               )}
             />
           </div>
-          <FormField
-            control={form.control}
-            name="email"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Email Address</FormLabel>
-                <FormControl>
-                  <Input placeholder="daniel@example.com" {...field} />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <FormField
               control={form.control}
@@ -168,21 +170,47 @@ export default function OnsiteApplicationForm() {
             />
             <FormField
               control={form.control}
-              name="location"
+              name="guarantorPhone"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Location</FormLabel>
+                  <FormLabel>Guarantor Phone Number</FormLabel>
                   <FormControl>
-                    <Input
-                      placeholder="e.g., Ilorin, Lagos, or Abuja"
-                      {...field}
-                    />
+                    <Input placeholder="0802 222 2222" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
               )}
             />
           </div>
+          <FormField
+            control={form.control}
+            name="email"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Email Address</FormLabel>
+                <FormControl>
+                  <Input placeholder="tunde.adeyemi@example.com" {...field} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          <FormField
+            control={form.control}
+            name="location"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Location</FormLabel>
+                <FormControl>
+                  <Input
+                    placeholder="e.g., Ilorin, Lagos, or Abuja"
+                    {...field}
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
           <FormField
             control={form.control}
             name="description"
