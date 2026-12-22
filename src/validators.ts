@@ -241,3 +241,11 @@ export const kidsPhysicalProgrammeSchema = z.object({
     message: "You must confirm that your children are at least 5 years old",
   }),
 });
+
+export const formSchemaScholarship = formSchemaVirtual
+  .omit({ time: true })
+  .extend({
+    applicantDeclaration: z.boolean().refine((val) => val === true, {
+      message: "You must accept the applicant declaration",
+    }),
+  });
