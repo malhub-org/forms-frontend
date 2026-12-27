@@ -2,9 +2,9 @@ import React from "react";
 
 const KidsImportantRead = ({ type }: { type: "virtual" | "physical" }) => {
   return (
-    <div className="bg-yellow-50 p-4 rounded-lg mt-4">
+    <div className="mt-6 rounded-[18px] bg-soft p-5">
       <h2 className="font-semibold mb-2">
-        Please Read Before Filling the Form
+        Please read before filling the form
       </h2>
       <p className="mb-2">
         To join the {type === "physical" ? "physical" : "virtual"} class you
@@ -15,7 +15,7 @@ const KidsImportantRead = ({ type }: { type: "virtual" | "physical" }) => {
         {type === "virtual" && (
           <>
             <li>Google Meet app</li>
-            <li>Fast Internet Connection (5G recommended)</li>
+            <li>Fast internet connection (5G recommended)</li>
             <li>Distraction-free area for your kids</li>
           </>
         )}
@@ -30,7 +30,12 @@ const KidsImportantRead = ({ type }: { type: "virtual" | "physical" }) => {
         <p className="mb-2">
           Please make payment to MALhub Technologies Ltd, 0043904582, STANBIC
           IBTC BANK and send evidence of payment to{" "}
-          <span className="underline">sales@malhub.org</span>
+          <a
+            href="mailto:sales@malhub.org"
+            className="font-medium text-link underline underline-offset-4"
+          >
+            sales@malhub.org
+          </a>
         </p>
       )}
     </div>

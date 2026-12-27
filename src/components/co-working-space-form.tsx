@@ -92,15 +92,15 @@ export default function CoWorkingSpaceForm() {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
-      className="overflow-scroll p-6 lg:p-12"
+      className="mx-auto max-w-[720px] p-6 lg:p-12"
     >
-      <div className="mb-12">
-        <h2 className="text-2xl lg:text-3xl font-bold text-foreground">
-          Book a space with us today!
-        </h2>
+      <div className="mb-10">
+        <h1 className="font-title text-[28px] font-semibold leading-tight tracking-[-0.02em] text-foreground lg:text-[34px]">
+          Book a space with us today
+        </h1>
 
-        <p className="text-sm text-gray-500 mt-3">
-          Unlock Your Productivity Potential at our Co-Work Space!
+        <p className="mt-3 text-base text-muted-foreground">
+          Tell us which office you need and for how long.
         </p>
       </div>
 
@@ -112,7 +112,7 @@ export default function CoWorkingSpaceForm() {
               name="firstName"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>First Name</FormLabel>
+                  <FormLabel>First name</FormLabel>
                   <FormControl>
                     <Input placeholder="Tunde" {...field} />
                   </FormControl>
@@ -125,7 +125,7 @@ export default function CoWorkingSpaceForm() {
               name="lastName"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Last Name</FormLabel>
+                  <FormLabel>Last name</FormLabel>
                   <FormControl>
                     <Input placeholder="Adeyemi" {...field} />
                   </FormControl>
@@ -139,7 +139,7 @@ export default function CoWorkingSpaceForm() {
             name="email"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Email Address</FormLabel>
+                <FormLabel>Email address</FormLabel>
                 <FormControl>
                   <Input placeholder="tunde.adeyemi@example.com" {...field} />
                 </FormControl>
@@ -152,7 +152,7 @@ export default function CoWorkingSpaceForm() {
             name="phone"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Phone Number</FormLabel>
+                <FormLabel>Phone number</FormLabel>
                 <FormControl>
                   <Input placeholder="0701 111 1111" {...field} />
                 </FormControl>
@@ -165,7 +165,7 @@ export default function CoWorkingSpaceForm() {
             name="officeType"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Office Type</FormLabel>
+                <FormLabel>Office type</FormLabel>
                 <Select onValueChange={field.onChange} {...field}>
                   <FormControl>
                     <SelectTrigger>
@@ -223,18 +223,18 @@ export default function CoWorkingSpaceForm() {
                       href="https://malhub.org/term-and-condition/"
                       target="_blank"
                       rel="noreferrer noopener"
-                      className="text-[var(--primary)] hover:underline font-semibold"
+                      className="font-medium text-link underline underline-offset-4"
                     >
-                      Terms and Conditions
+                      terms and conditions
                     </Link>{" "}
                     and{" "}
                     <Link
                       href="https://malhub.org/privacy-policy/"
                       target="_blank"
                       rel="noreferrer noopener"
-                      className="text-[var(--primary)] hover:underline font-semibold"
+                      className="font-medium text-link underline underline-offset-4"
                     >
-                      Privacy Policy
+                      privacy policy
                     </Link>
                   </FormLabel>
                 </div>
@@ -242,8 +242,8 @@ export default function CoWorkingSpaceForm() {
             )}
           />
 
-          <Button type="submit" className="w-full" size="lg" disabled={loading}>
-            {loading ? "Booking..." : "Book Space"}
+          <Button type="submit" className="w-full" disabled={loading}>
+            {loading ? "Booking..." : "Book space"}
           </Button>
         </form>
       </Form>

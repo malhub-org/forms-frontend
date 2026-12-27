@@ -27,7 +27,7 @@ import { kidsVirtualProgrammeSchema } from "@/validators";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { PaystackConfig } from "@/types/paystack";
-import Swal from "sweetalert2";
+import { popup } from "@/lib/popup";
 import { motion } from "framer-motion";
 import KidsImportantRead from "./kids-important-read";
 
@@ -51,11 +51,10 @@ export default function KidsVirtualProgrammeForm() {
 
   const calculateAmount = (numberOfChildren: string) => {
     const count = parseInt(numberOfChildren);
-    // Amount in kobo (NGN)
     if (count === 1) {
-      return 60000 * 100; // ₦60,000 for one child
+      return 60000 * 100;
     }
-    return count * (59000 * 100); // ₦59,000 per child for multiple children
+    return count * (59000 * 100);
   };
 
   const config: PaystackConfig = {
@@ -77,13 +76,11 @@ export default function KidsVirtualProgrammeForm() {
   };
 
   useEffect(() => {
-    // Dynamically load Paystack script
     const script = document.createElement("script");
     script.src = "https://js.paystack.co/v1/inline.js";
     script.async = true;
     document.body.appendChild(script);
 
-    // Cleanup the script on component unmount
     return () => {
       document.body.removeChild(script);
     };
@@ -94,11 +91,11 @@ export default function KidsVirtualProgrammeForm() {
       ...config,
       currency: "NGN",
       callback: function () {
-        Swal.fire({
+        popup.fire({
           icon: "success",
-          title: "Payment Successful!",
+          iconColor: "#1f7a45",
+          title: "Payment successful",
           text: "Thank you for your payment! We'd get in touch with you soon.",
-          focusConfirm: false,
         }).then((result) => {
           if (result.isConfirmed) {
             setTimeout(() => {
@@ -110,16 +107,15 @@ export default function KidsVirtualProgrammeForm() {
         form.reset();
       },
       onClose: () => {
-        Swal.fire({
+        popup.fire({
           icon: "warning",
-          title: "Payment Incomplete",
+          iconColor: "#ffc83d",
+          title: "Payment incomplete",
           text: "You closed the payment dialog before completing the transaction. Please try again if you want to proceed.",
-          focusConfirm: false,
         });
       },
     });
 
-    // Open Paystack popup
     handler.openIframe();
   };
 
@@ -150,8 +146,6 @@ export default function KidsVirtualProgrammeForm() {
       }
 
       const applicationId = res.data._id;
-
-      console.log(applicationId, "applicationId...");
 
       const updatedConfig = {
         ...config,
@@ -192,12 +186,10 @@ export default function KidsVirtualProgrammeForm() {
     const currentLength = fields.length;
 
     if (numChildren > currentLength) {
-      // Add more child fields
       for (let i = currentLength; i < numChildren; i++) {
         append({ fullName: "", age: "", gender: "male" });
       }
     } else if (numChildren < currentLength) {
-      // Remove excess child fields
       for (let i = currentLength - 1; i >= numChildren; i--) {
         remove(i);
       }
@@ -209,15 +201,15 @@ export default function KidsVirtualProgrammeForm() {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
-      className="overflow-scroll p-6 lg:p-12"
+      className="mx-auto max-w-[720px] p-6 lg:p-12"
     >
-      <div className="mb-12">
+      <div className="mb-10">
         <div>
-          <h1 className="text-2xl lg:text-3xl font-bold text-foreground">
-            Kids Virtual Programme Application
+          <h1 className="font-title text-[28px] font-semibold leading-tight tracking-[-0.02em] text-foreground lg:text-[34px]">
+            Kids virtual programme application
           </h1>
 
-          <p className="text-sm text-gray-500 mt-3">
+          <p className="mt-3 text-base text-muted-foreground">
             Start your child&apos;s exciting journey into the world of
             technology and coding.
           </p>
@@ -233,7 +225,7 @@ export default function KidsVirtualProgrammeForm() {
             name="parentFullName"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Parent&apos;s Full Name</FormLabel>
+                <FormLabel>Parent&apos;s full name</FormLabel>
                 <FormControl>
                   <Input placeholder="Tunde Adeyemi" {...field} />
                 </FormControl>
@@ -247,7 +239,7 @@ export default function KidsVirtualProgrammeForm() {
             name="parentEmail"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Parent&apos;s Email</FormLabel>
+                <FormLabel>Parent&apos;s email</FormLabel>
                 <FormControl>
                   <Input placeholder="tunde.adeyemi@example.com" type="email" {...field} />
                 </FormControl>
@@ -261,7 +253,7 @@ export default function KidsVirtualProgrammeForm() {
             name="parentMobileNumber"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Parent&apos;s Mobile Number</FormLabel>
+                <FormLabel>Parent&apos;s mobile number</FormLabel>
                 <FormControl>
                   <Input placeholder="0701 111 1111" type="tel" {...field} />
                 </FormControl>
@@ -275,7 +267,7 @@ export default function KidsVirtualProgrammeForm() {
             name="cityOfResidence"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>City of Residence</FormLabel>
+                <FormLabel>City of residence</FormLabel>
                 <FormControl>
                   <Input placeholder="e.g., Ilorin, Lagos, or Abuja" {...field} />
                 </FormControl>
@@ -289,7 +281,7 @@ export default function KidsVirtualProgrammeForm() {
             name="preferredDateTime"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Choose Preferred Date and Time</FormLabel>
+                <FormLabel>Choose preferred date and time</FormLabel>
                 <FormControl>
                   <RadioGroup
                     onValueChange={field.onChange}
@@ -348,20 +340,20 @@ export default function KidsVirtualProgrammeForm() {
           />
 
           <div className="space-y-4">
-            <h3 className="font-semibold">Child/Children Details</h3>
-            <p className="text-sm text-gray-500">
+            <h3 className="font-semibold">Child/children details</h3>
+            <p className="text-sm text-muted-foreground">
               Please fill in the child&apos;s name exactly as you would want it
               to appear on their certificate
             </p>
 
             {fields.map((field, index) => (
-              <div key={field.id} className="space-y-4 p-4 border rounded-lg">
+              <div key={field.id} className="space-y-4 rounded-[18px] border bg-card p-5">
                 <FormField
                   control={form.control}
                   name={`children.${index}.fullName`}
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Child&apos;s Full Name</FormLabel>
+                      <FormLabel>Child&apos;s full name</FormLabel>
                       <FormControl>
                         <Input placeholder="Temi Adeyemi" {...field} />
                       </FormControl>
@@ -375,7 +367,7 @@ export default function KidsVirtualProgrammeForm() {
                   name={`children.${index}.age`}
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>How old is this Child?</FormLabel>
+                      <FormLabel>How old is this child?</FormLabel>
                       <FormControl>
                         <Input placeholder="e.g., 8" type="number" min="6" {...field} />
                       </FormControl>
@@ -389,7 +381,7 @@ export default function KidsVirtualProgrammeForm() {
                   name={`children.${index}.gender`}
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Child&apos;s Gender</FormLabel>
+                      <FormLabel>Child&apos;s gender</FormLabel>
                       <FormControl>
                         <RadioGroup
                           onValueChange={field.onChange}
@@ -438,18 +430,18 @@ export default function KidsVirtualProgrammeForm() {
                       href="https://malhub.org/term-and-condition/"
                       target="_blank"
                       rel="noreferrer noopener"
-                      className="text-[var(--primary)] hover:underline font-semibold"
+                      className="font-medium text-link underline underline-offset-4"
                     >
-                      Terms and Conditions
+                      terms and conditions
                     </Link>{" "}
                     and{" "}
                     <Link
                       href="https://malhub.org/privacy-policy/"
                       target="_blank"
                       rel="noreferrer noopener"
-                      className="text-[var(--primary)] hover:underline font-semibold"
+                      className="font-medium text-link underline underline-offset-4"
                     >
-                      Privacy Policy
+                      privacy policy
                     </Link>
                   </FormLabel>
                 </div>
@@ -477,8 +469,8 @@ export default function KidsVirtualProgrammeForm() {
             )}
           />
 
-          <Button type="submit" className="w-full" size="lg" disabled={loading}>
-            {loading ? "Submitting..." : "Proceed to Pay"}
+          <Button type="submit" className="w-full" disabled={loading}>
+            {loading ? "Submitting..." : "Proceed to pay"}
           </Button>
         </form>
       </Form>

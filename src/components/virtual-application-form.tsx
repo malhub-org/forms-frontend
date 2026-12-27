@@ -25,7 +25,7 @@ import {
 import { useToast } from "@/hooks/use-toast";
 import { formSchemaVirtual } from "@/validators";
 import { useEffect, useState } from "react";
-import Swal from "sweetalert2";
+import { popup } from "@/lib/popup";
 import Link from "next/link";
 import { PaystackConfig } from "@/types/paystack";
 import { Checkbox } from "./ui/checkbox";
@@ -55,7 +55,7 @@ export default function VirtualApplicationForm() {
     email: form.getValues().email,
     firstName: form.getValues().firstName,
     lastName: form.getValues().lastName,
-    amount: 9950000, // Amount in kobo (NGN)
+    amount: 9950000,
     key: process.env.NEXT_PUBLIC_PAYSTACK_PUBLIC_KEY!,
     metadata: {
       custom_fields: [
@@ -69,13 +69,11 @@ export default function VirtualApplicationForm() {
   };
 
   useEffect(() => {
-    // Dynamically load Paystack script
     const script = document.createElement("script");
     script.src = "https://js.paystack.co/v1/inline.js";
     script.async = true;
     document.body.appendChild(script);
 
-    // Cleanup the script on component unmount
     return () => {
       document.body.removeChild(script);
     };
@@ -86,11 +84,11 @@ export default function VirtualApplicationForm() {
       ...config,
       currency: "NGN",
       callback: function () {
-        Swal.fire({
+        popup.fire({
           icon: "success",
-          title: "Payment Successful!",
+          iconColor: "#1f7a45",
+          title: "Payment successful",
           text: "Thank you for your payment! We'd get in touch with you soon.",
-          focusConfirm: false,
           confirmButtonText: "OK",
           allowOutsideClick: false,
         }).then((result) => {
@@ -104,16 +102,15 @@ export default function VirtualApplicationForm() {
         form.reset();
       },
       onClose: () => {
-        Swal.fire({
+        popup.fire({
           icon: "warning",
-          title: "Payment Incomplete",
+          iconColor: "#ffc83d",
+          title: "Payment incomplete",
           text: "You closed the payment dialog before completing the transaction. Please try again if you want to proceed.",
-          focusConfirm: false,
         });
       },
     });
 
-    // Open Paystack popup
     handler.openIframe();
   };
 
@@ -176,14 +173,14 @@ export default function VirtualApplicationForm() {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
-      className="overflow-scroll p-6 lg:p-12"
+      className="mx-auto max-w-[720px] p-6 lg:p-12"
     >
-      <div className="mb-12">
-        <h2 className="text-2xl lg:text-3xl font-bold text-foreground">
+      <div className="mb-10">
+        <h1 className="font-title text-[28px] font-semibold leading-tight tracking-[-0.02em] text-foreground lg:text-[34px]">
           Apply to our virtual programme
-        </h2>
+        </h1>
 
-        <p className="text-sm text-gray-500 mt-3">
+        <p className="mt-3 text-base text-muted-foreground">
           Take the next step to become a highly sought-after tech enthusiast.
         </p>
       </div>
@@ -196,7 +193,7 @@ export default function VirtualApplicationForm() {
               name="firstName"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>First Name</FormLabel>
+                  <FormLabel>First name</FormLabel>
                   <FormControl>
                     <Input placeholder="Tunde" {...field} />
                   </FormControl>
@@ -209,7 +206,7 @@ export default function VirtualApplicationForm() {
               name="lastName"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Last Name</FormLabel>
+                  <FormLabel>Last name</FormLabel>
                   <FormControl>
                     <Input placeholder="Adeyemi" {...field} />
                   </FormControl>
@@ -223,7 +220,7 @@ export default function VirtualApplicationForm() {
             name="email"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Email Address</FormLabel>
+                <FormLabel>Email address</FormLabel>
                 <FormControl>
                   <Input placeholder="tunde.adeyemi@example.com" {...field} />
                 </FormControl>
@@ -237,7 +234,7 @@ export default function VirtualApplicationForm() {
               name="phone"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Phone Number</FormLabel>
+                  <FormLabel>Phone number</FormLabel>
                   <FormControl>
                     <Input placeholder="0701 111 1111" {...field} />
                   </FormControl>
@@ -320,7 +317,7 @@ export default function VirtualApplicationForm() {
             name="course"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Choose your preferred Course</FormLabel>
+                <FormLabel>Choose your preferred course</FormLabel>
                 <Select onValueChange={field.onChange} {...field}>
                   <FormControl>
                     <SelectTrigger>
@@ -381,7 +378,7 @@ export default function VirtualApplicationForm() {
             name="time"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Preferred Time</FormLabel>
+                <FormLabel>Preferred time</FormLabel>
                 <Select onValueChange={field.onChange} {...field}>
                   <FormControl>
                     <SelectTrigger>
@@ -421,7 +418,7 @@ export default function VirtualApplicationForm() {
             name="source"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>How do you hear about us?</FormLabel>
+                <FormLabel>How did you hear about us?</FormLabel>
                 <Select onValueChange={field.onChange} {...field}>
                   <FormControl>
                     <SelectTrigger>
@@ -472,18 +469,18 @@ export default function VirtualApplicationForm() {
                       href="https://malhub.org/term-and-condition/"
                       target="_blank"
                       rel="noreferrer noopener"
-                      className="text-[var(--primary)] hover:underline font-semibold"
+                      className="font-medium text-link underline underline-offset-4"
                     >
-                      Terms and Conditions
+                      terms and conditions
                     </Link>{" "}
                     and{" "}
                     <Link
                       href="https://malhub.org/privacy-policy/"
                       target="_blank"
                       rel="noreferrer noopener"
-                      className="text-[var(--primary)] hover:underline font-semibold"
+                      className="font-medium text-link underline underline-offset-4"
                     >
-                      Privacy Policy
+                      privacy policy
                     </Link>
                   </FormLabel>
                 </div>
@@ -491,8 +488,8 @@ export default function VirtualApplicationForm() {
             )}
           />
 
-          <Button type="submit" className="w-full" size="lg" disabled={loading}>
-            {loading ? "Submitting..." : "Proceed to Pay"}
+          <Button type="submit" className="w-full" disabled={loading}>
+            {loading ? "Submitting..." : "Proceed to pay"}
           </Button>
         </form>
       </Form>

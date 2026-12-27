@@ -13,7 +13,7 @@ export interface PaystackConfig {
   email: string;
   firstName: string;
   lastName: string;
-  amount: number; // Amount in kobo (NGN)
+  amount: number;
   key: string;
   metadata: Metadata;
 }

@@ -95,14 +95,14 @@ export default function OnsiteApplicationForm() {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
-      className="overflow-scroll p-6 lg:p-12"
+      className="mx-auto max-w-[720px] p-6 lg:p-12"
     >
-      <div className="mb-12">
-        <h2 className="text-2xl lg:text-3xl font-bold text-foreground">
+      <div className="mb-10">
+        <h1 className="font-title text-[28px] font-semibold leading-tight tracking-[-0.02em] text-foreground lg:text-[34px]">
           Apply to our onsite programme
-        </h2>
+        </h1>
 
-        <p className="text-sm text-gray-500 mt-3">
+        <p className="mt-3 text-base text-muted-foreground">
           Take the next step to become a highly sought-after tech enthusiast.
         </p>
       </div>
@@ -115,7 +115,7 @@ export default function OnsiteApplicationForm() {
               name="firstName"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>First Name</FormLabel>
+                  <FormLabel>First name</FormLabel>
                   <FormControl>
                     <Input placeholder="Tunde" {...field} />
                   </FormControl>
@@ -128,7 +128,7 @@ export default function OnsiteApplicationForm() {
               name="otherNames"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Other Names</FormLabel>
+                  <FormLabel>Other names</FormLabel>
                   <FormControl>
                     <Input placeholder="Oluwaseun" {...field} />
                   </FormControl>
@@ -141,7 +141,7 @@ export default function OnsiteApplicationForm() {
               name="lastName"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Last Name</FormLabel>
+                  <FormLabel>Last name</FormLabel>
                   <FormControl>
                     <Input placeholder="Adeyemi" {...field} />
                   </FormControl>
@@ -156,7 +156,7 @@ export default function OnsiteApplicationForm() {
               name="phone"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Phone Number</FormLabel>
+                  <FormLabel>Phone number</FormLabel>
                   <FormControl>
                     <Input placeholder="0701 111 1111" {...field} />
                   </FormControl>
@@ -169,7 +169,7 @@ export default function OnsiteApplicationForm() {
               name="guarantorPhone"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Guarantor Phone Number</FormLabel>
+                  <FormLabel>Guarantor phone number</FormLabel>
                   <FormControl>
                     <Input placeholder="0802 222 2222" {...field} />
                   </FormControl>
@@ -183,7 +183,7 @@ export default function OnsiteApplicationForm() {
             name="email"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Email Address</FormLabel>
+                <FormLabel>Email address</FormLabel>
                 <FormControl>
                   <Input placeholder="tunde.adeyemi@example.com" {...field} />
                 </FormControl>
@@ -264,7 +264,7 @@ export default function OnsiteApplicationForm() {
             name="course"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Choose your preferred Course</FormLabel>
+                <FormLabel>Choose your preferred course</FormLabel>
                 <Select onValueChange={field.onChange} {...field}>
                   <FormControl>
                     <SelectTrigger>
@@ -331,7 +331,7 @@ export default function OnsiteApplicationForm() {
             name="source"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>How do you hear about us?</FormLabel>
+                <FormLabel>How did you hear about us?</FormLabel>
                 <Select onValueChange={field.onChange} {...field}>
                   <FormControl>
                     <SelectTrigger>
@@ -385,18 +385,18 @@ export default function OnsiteApplicationForm() {
                       href="https://malhub.org/term-and-condition/"
                       target="_blank"
                       rel="noreferrer noopener"
-                      className="text-[var(--primary)] hover:underline font-semibold"
+                      className="font-medium text-link underline underline-offset-4"
                     >
-                      Terms and Conditions
+                      terms and conditions
                     </Link>{" "}
                     and{" "}
                     <Link
                       href="https://malhub.org/privacy-policy/"
                       target="_blank"
                       rel="noreferrer noopener"
-                      className="text-[var(--primary)] hover:underline font-semibold"
+                      className="font-medium text-link underline underline-offset-4"
                     >
-                      Privacy Policy
+                      privacy policy
                     </Link>
                   </FormLabel>
                 </div>
@@ -404,8 +404,8 @@ export default function OnsiteApplicationForm() {
             )}
           />
 
-          <Button type="submit" className="w-full" size="lg" disabled={loading}>
-            {loading ? "Submitting..." : "Submit Application"}
+          <Button type="submit" className="w-full" disabled={loading}>
+            {loading ? "Submitting..." : "Submit application"}
           </Button>
         </form>
       </Form>

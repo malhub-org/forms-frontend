@@ -1,15 +1,10 @@
-import InfoSection from "@/components/info-section";
+import FormPage from "@/components/form-page";
 import KidsVirtualProgrammeForm from "@/components/kids-virtual-programme-form";
 
-export default function KidsVirtualProgramme() {
+export default function Page() {
   return (
-    <main className="grid lg:grid-cols-2">
-      <div className="relative hidden lg:block lg:sticky lg:top-0 h-screen">
-        <InfoSection />
-      </div>
-      <div>
-        <KidsVirtualProgrammeForm />
-      </div>
-    </main>
+    <FormPage>
+      <KidsVirtualProgrammeForm />
+    </FormPage>
   );
 }
