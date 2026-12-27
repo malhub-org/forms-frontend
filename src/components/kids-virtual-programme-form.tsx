@@ -235,7 +235,7 @@ export default function KidsVirtualProgrammeForm() {
               <FormItem>
                 <FormLabel>Parent&apos;s Full Name</FormLabel>
                 <FormControl>
-                  <Input {...field} />
+                  <Input placeholder="Tunde Adeyemi" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -249,7 +249,7 @@ export default function KidsVirtualProgrammeForm() {
               <FormItem>
                 <FormLabel>Parent&apos;s Email</FormLabel>
                 <FormControl>
-                  <Input type="email" {...field} />
+                  <Input placeholder="tunde.adeyemi@example.com" type="email" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -263,7 +263,7 @@ export default function KidsVirtualProgrammeForm() {
               <FormItem>
                 <FormLabel>Parent&apos;s Mobile Number</FormLabel>
                 <FormControl>
-                  <Input type="tel" {...field} />
+                  <Input placeholder="0701 111 1111" type="tel" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -277,7 +277,7 @@ export default function KidsVirtualProgrammeForm() {
               <FormItem>
                 <FormLabel>City of Residence</FormLabel>
                 <FormControl>
-                  <Input {...field} />
+                  <Input placeholder="e.g., Ilorin, Lagos, or Abuja" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -363,7 +363,7 @@ export default function KidsVirtualProgrammeForm() {
                     <FormItem>
                       <FormLabel>Child&apos;s Full Name</FormLabel>
                       <FormControl>
-                        <Input {...field} />
+                        <Input placeholder="Temi Adeyemi" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -377,7 +377,7 @@ export default function KidsVirtualProgrammeForm() {
                     <FormItem>
                       <FormLabel>How old is this Child?</FormLabel>
                       <FormControl>
-                        <Input type="number" min="6" {...field} />
+                        <Input placeholder="e.g., 8" type="number" min="6" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
