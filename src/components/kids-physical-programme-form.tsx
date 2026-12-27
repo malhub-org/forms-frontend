@@ -2,7 +2,6 @@
 
 import { Checkbox } from "@/components/ui/checkbox";
 import { useToast } from "@/hooks/use-toast";
-import { generateToken } from "@/lib/utils";
 import { KidsPhysicalProgrammeApplication } from "@/types/application";
 import { kidsPhysicalProgrammeSchema } from "@/validators";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -56,15 +55,12 @@ export default function KidsPhysicalProgrammeForm() {
     setLoading(true);
 
     try {
-      const token = generateToken("kids-physical-131415");
-
       const response = await fetch(
         `${process.env.NEXT_PUBLIC_API_URL}kids-physical-applications`,
         {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
-            authorization: `Bearer ${token}`,
           },
           body: JSON.stringify(values),
         }

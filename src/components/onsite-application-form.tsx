@@ -23,7 +23,6 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
-import { generateToken } from "@/lib/utils";
 import { formSchemaOnsite } from "@/validators";
 import { useState } from "react";
 import Link from "next/link";
@@ -53,15 +52,12 @@ export default function OnsiteApplicationForm() {
     setLoading(true);
 
     try {
-      const token = generateToken("onsite-123");
-
       const response = await fetch(
         `${process.env.NEXT_PUBLIC_API_URL}onsite-applications`,
         {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
-            authorization: `Bearer ${token}`,
           },
           body: JSON.stringify(values),
         },

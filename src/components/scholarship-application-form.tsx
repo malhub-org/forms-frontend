@@ -25,7 +25,6 @@ import {
 import { useToast } from "@/hooks/use-toast";
 import { formSchemaScholarship } from "@/validators";
 import { useEffect, useState } from "react";
-import { generateToken } from "@/lib/utils";
 import Swal from "sweetalert2";
 import Link from "next/link";
 import { PaystackConfig } from "@/types/paystack";
@@ -122,15 +121,12 @@ export default function ScholarshipApplicationForm() {
     setLoading(true);
 
     try {
-      const token = generateToken("scholarship-161718");
-
       const response = await fetch(
         `${process.env.NEXT_PUBLIC_API_URL}scholarship-applications`,
         {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
-            authorization: `Bearer ${token}`,
           },
           body: JSON.stringify(values),
         }

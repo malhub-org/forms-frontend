@@ -26,7 +26,6 @@ import { KidsVirtualProgrammeApplication } from "@/types/application";
 import { kidsVirtualProgrammeSchema } from "@/validators";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { generateToken } from "@/lib/utils";
 import { PaystackConfig } from "@/types/paystack";
 import Swal from "sweetalert2";
 import { motion } from "framer-motion";
@@ -133,15 +132,12 @@ export default function KidsVirtualProgrammeForm() {
     setLoading(true);
 
     try {
-      const token = generateToken("kids-virtual-101112");
-
       const response = await fetch(
         `${process.env.NEXT_PUBLIC_API_URL}kids-virtual-applications`,
         {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
-            authorization: `Bearer ${token}`,
           },
           body: JSON.stringify(values),
         }
