@@ -245,6 +245,11 @@ export const kidsPhysicalProgrammeSchema = z.object({
 export const formSchemaScholarship = formSchemaVirtual
   .omit({ time: true })
   .extend({
+    course: z.enum(["ai_automation", "cybersecurity", "data_analytics"], {
+      errorMap: () => ({
+        message: "Please select an option.",
+      }),
+    }),
     applicantDeclaration: z.boolean().refine((val) => val === true, {
       message: "You must accept the applicant declaration",
     }),

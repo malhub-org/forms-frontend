@@ -326,34 +326,10 @@ export default function ScholarshipApplicationForm() {
                   </FormControl>
                   <SelectContent className="max-w-[350px] lg:max-w-full">
                     <SelectItem
-                      value="frontend_coding"
+                      value="ai_automation"
                       className="whitespace-normal"
                     >
-                      Frontend Coding
-                    </SelectItem>
-                    <SelectItem
-                      value="backend_web_developer"
-                      className="whitespace-normal"
-                    >
-                      Backend Web Developer
-                    </SelectItem>
-                    <SelectItem
-                      value="ui_ux_design"
-                      className="whitespace-normal"
-                    >
-                      UI/UX Design
-                    </SelectItem>
-                    <SelectItem
-                      value="data_analytics"
-                      className="whitespace-normal"
-                    >
-                      Data Analytics
-                    </SelectItem>
-                    <SelectItem
-                      value="product_management"
-                      className="whitespace-normal"
-                    >
-                      Product Management
+                      AI & Automation
                     </SelectItem>
                     <SelectItem
                       value="cybersecurity"
@@ -362,10 +338,10 @@ export default function ScholarshipApplicationForm() {
                       Cybersecurity
                     </SelectItem>
                     <SelectItem
-                      value="technical_writing"
+                      value="data_analytics"
                       className="whitespace-normal"
                     >
-                      Technical Writing
+                      Data Analysis
                     </SelectItem>
                   </SelectContent>
                 </Select>
