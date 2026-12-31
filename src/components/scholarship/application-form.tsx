@@ -59,14 +59,14 @@ export default function ScholarshipApplicationForm() {
     setLoading(true);
 
     try {
-      const { reference } = await submitApplication(answers);
+      await submitApplication(answers);
 
       popup
         .fire({
           icon: "success",
           iconColor: "#1f7a45",
           title: "Application received",
-          text: `Thank you for applying. Your application reference is ${reference}. Our team will review your application and email you with an update. You do not need to pay anything now.`,
+          text: `Thank you for applying, ${answers.firstName.trim()}. Our team will review your application and email you with an update. You do not need to pay anything now.`,
           confirmButtonText: "OK",
           allowOutsideClick: false,
         })
