@@ -1,11 +1,9 @@
+import FormNotice from "@/components/form-notice";
 import React from "react";
 
 const KidsImportantRead = ({ type }: { type: "virtual" | "physical" }) => {
   return (
-    <div className="mt-6 rounded-[18px] bg-soft p-5">
-      <h2 className="font-semibold mb-2">
-        Please read before filling the form
-      </h2>
+    <FormNotice>
       <p className="mb-2">
         To join the {type === "physical" ? "physical" : "virtual"} class you
         will need the following:
@@ -38,7 +36,7 @@ const KidsImportantRead = ({ type }: { type: "virtual" | "physical" }) => {
           </a>
         </p>
       )}
-    </div>
+    </FormNotice>
   );
 };
 

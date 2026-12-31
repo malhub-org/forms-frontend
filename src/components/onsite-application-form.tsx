@@ -5,7 +5,8 @@ import { motion } from "framer-motion";
 import { useForm } from "react-hook-form";
 import * as z from "zod";
 
-import { Button } from "@/components/ui/button";
+import FormHeading from "@/components/form-heading";
+import SubmitButton from "@/components/submit-button";
 import {
   Form,
   FormControl,
@@ -98,9 +99,9 @@ export default function OnsiteApplicationForm() {
       className="mx-auto max-w-[720px] p-6 lg:p-12"
     >
       <div className="mb-10">
-        <h1 className="font-title text-[28px] font-semibold leading-tight tracking-[-0.02em] text-foreground lg:text-[34px]">
+        <FormHeading>
           Apply to our onsite programme
-        </h1>
+        </FormHeading>
 
         <p className="mt-3 text-base text-muted-foreground">
           Take the next step to become a highly sought-after tech enthusiast.
@@ -404,9 +405,7 @@ export default function OnsiteApplicationForm() {
             )}
           />
 
-          <Button type="submit" className="w-full" disabled={loading}>
-            {loading ? "Submitting..." : "Submit application"}
-          </Button>
+          <SubmitButton loading={loading}>Submit application</SubmitButton>
         </form>
       </Form>
     </motion.div>

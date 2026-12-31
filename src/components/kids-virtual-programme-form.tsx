@@ -2,7 +2,8 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useFieldArray, useForm } from "react-hook-form";
-import { Button } from "./ui/button";
+import FormHeading from "@/components/form-heading";
+import SubmitButton from "@/components/submit-button";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
   Form,
@@ -205,9 +206,9 @@ export default function KidsVirtualProgrammeForm() {
     >
       <div className="mb-10">
         <div>
-          <h1 className="font-title text-[28px] font-semibold leading-tight tracking-[-0.02em] text-foreground lg:text-[34px]">
+          <FormHeading>
             Kids virtual programme application
-          </h1>
+          </FormHeading>
 
           <p className="mt-3 text-base text-muted-foreground">
             Start your child&apos;s exciting journey into the world of
@@ -469,9 +470,7 @@ export default function KidsVirtualProgrammeForm() {
             )}
           />
 
-          <Button type="submit" className="w-full" disabled={loading}>
-            {loading ? "Submitting..." : "Proceed to pay"}
-          </Button>
+          <SubmitButton loading={loading}>Proceed to pay</SubmitButton>
         </form>
       </Form>
     </motion.div>

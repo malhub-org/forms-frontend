@@ -10,7 +10,8 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useFieldArray, useForm } from "react-hook-form";
 import KidsImportantRead from "./kids-important-read";
-import { Button } from "./ui/button";
+import FormHeading from "@/components/form-heading";
+import SubmitButton from "@/components/submit-button";
 import {
   Form,
   FormControl,
@@ -120,9 +121,9 @@ export default function KidsPhysicalProgrammeForm() {
     >
       <div className="mb-10">
         <div>
-          <h1 className="font-title text-[28px] font-semibold leading-tight tracking-[-0.02em] text-foreground lg:text-[34px]">
+          <FormHeading>
             Kids physical programme application
-          </h1>
+          </FormHeading>
 
           <p className="mt-3 text-base text-muted-foreground">
             Start your child&apos;s exciting journey into the world of
@@ -349,9 +350,7 @@ export default function KidsPhysicalProgrammeForm() {
             )}
           />
 
-          <Button type="submit" className="w-full" disabled={loading}>
-            {loading ? "Submitting..." : "Submit application"}
-          </Button>
+          <SubmitButton loading={loading}>Submit application</SubmitButton>
         </form>
       </Form>
     </motion.div>

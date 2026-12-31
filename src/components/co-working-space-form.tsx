@@ -5,7 +5,8 @@ import { motion } from "framer-motion";
 import { useForm } from "react-hook-form";
 import * as z from "zod";
 
-import { Button } from "@/components/ui/button";
+import FormHeading from "@/components/form-heading";
+import SubmitButton from "@/components/submit-button";
 import {
   Form,
   FormControl,
@@ -95,9 +96,9 @@ export default function CoWorkingSpaceForm() {
       className="mx-auto max-w-[720px] p-6 lg:p-12"
     >
       <div className="mb-10">
-        <h1 className="font-title text-[28px] font-semibold leading-tight tracking-[-0.02em] text-foreground lg:text-[34px]">
+        <FormHeading>
           Book a space with us today
-        </h1>
+        </FormHeading>
 
         <p className="mt-3 text-base text-muted-foreground">
           Tell us which office you need and for how long.
@@ -242,9 +243,7 @@ export default function CoWorkingSpaceForm() {
             )}
           />
 
-          <Button type="submit" className="w-full" disabled={loading}>
-            {loading ? "Booking..." : "Book space"}
-          </Button>
+          <SubmitButton loading={loading} loadingText="Booking...">Book space</SubmitButton>
         </form>
       </Form>
     </motion.div>
