@@ -6,6 +6,7 @@ declare global {
         email: string;
         amount: number;
         currency?: string;
+        ref?: string;
         metadata?: object;
         callback: () => void;
         onClose: () => void;

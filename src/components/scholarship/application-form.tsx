@@ -3,9 +3,9 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { motion } from "framer-motion";
 import { useForm } from "react-hook-form";
-import * as z from "zod";
 
-import { Button } from "@/components/ui/button";
+import FormHeading from "@/components/form-heading";
+import SubmitButton from "@/components/submit-button";
 import {
   Form,
   FormControl,
@@ -24,17 +24,22 @@ import {
 } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { formSchemaScholarship } from "@/validators";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { popup } from "@/lib/popup";
+import {
+  COMMITMENT_FEE,
+  ScholarshipAnswers,
+  submitApplication,
+} from "@/lib/scholarship";
 import Link from "next/link";
-import { PaystackConfig } from "@/types/paystack";
-import { Checkbox } from "./ui/checkbox";
+import { Checkbox } from "@/components/ui/checkbox";
+import FeeNotice from "./fee-notice";
 
 export default function ScholarshipApplicationForm() {
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
 
-  const form = useForm<z.infer<typeof formSchemaScholarship>>({
+  const form = useForm<ScholarshipAnswers>({
     resolver: zodResolver(formSchemaScholarship),
     defaultValues: {
       firstName: "",
@@ -50,48 +55,22 @@ export default function ScholarshipApplicationForm() {
     },
   });
 
-  const config: PaystackConfig = {
-    reference: new Date().getTime().toString(),
-    email: form.getValues().email,
-    firstName: form.getValues().firstName,
-    lastName: form.getValues().lastName,
-    amount: 2950000,
-    key: process.env.NEXT_PUBLIC_PAYSTACK_PUBLIC_KEY!,
-    metadata: {
-      custom_fields: [
-        {
-          display_name: "applicationId",
-          value: "",
-          variable_name: "applicationId",
-        },
-      ],
-    },
-  };
+  async function onSubmit(answers: ScholarshipAnswers) {
+    setLoading(true);
 
-  useEffect(() => {
-    const script = document.createElement("script");
-    script.src = "https://js.paystack.co/v1/inline.js";
-    script.async = true;
-    document.body.appendChild(script);
+    try {
+      const { reference } = await submitApplication(answers);
 
-    return () => {
-      document.body.removeChild(script);
-    };
-  }, []);
-
-  const handlePayment = (config: PaystackConfig) => {
-    const handler = window.PaystackPop.setup({
-      ...config,
-      currency: "NGN",
-      callback: function () {
-        popup.fire({
+      popup
+        .fire({
           icon: "success",
           iconColor: "#1f7a45",
-          title: "Payment successful",
-          text: "Thank you for your payment! We'd get in touch with you soon.",
+          title: "Application received",
+          text: `Thank you for applying. Your application reference is ${reference}. Our team will review your application and email you with an update. You do not need to pay anything now.`,
           confirmButtonText: "OK",
           allowOutsideClick: false,
-        }).then((result) => {
+        })
+        .then((result) => {
           if (result.isConfirmed) {
             setTimeout(() => {
               window.location.reload();
@@ -99,65 +78,8 @@ export default function ScholarshipApplicationForm() {
           }
         });
 
-        form.reset();
-      },
-      onClose: () => {
-        popup.fire({
-          icon: "warning",
-          iconColor: "#ffc83d",
-          title: "Payment incomplete",
-          text: "You closed the payment dialog before completing the transaction. Please try again if you want to proceed.",
-        });
-      },
-    });
-
-    handler.openIframe();
-  };
-
-  async function onSubmit(values: z.infer<typeof formSchemaScholarship>) {
-    setLoading(true);
-
-    try {
-      const response = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL}scholarship-applications`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(values),
-        }
-      );
-
-      const res = await response.json();
-
-      if (res.status === "error" || res.status === "fail") {
-        throw new Error(res.message);
-      }
-
-      const applicationId = res.data._id;
-
-      const updatedConfig = {
-        ...config,
-        metadata: {
-          custom_fields: [
-            {
-              display_name: "applicationId",
-              value: applicationId,
-              variable_name: "applicationId",
-            },
-            {
-              display_name: "applicationType",
-              value: "scholarship",
-              variable_name: "applicationType",
-            },
-          ],
-        },
-      };
-
-      handlePayment(updatedConfig);
+      form.reset();
     } catch (error) {
-      console.log(error);
       toast({
         variant: "destructive",
         description:
@@ -176,13 +98,15 @@ export default function ScholarshipApplicationForm() {
       className="mx-auto max-w-[720px] p-6 lg:p-12"
     >
       <div className="mb-10">
-        <h1 className="font-title text-[28px] font-semibold leading-tight tracking-[-0.02em] text-foreground lg:text-[34px]">
-          Apply to our scholarship programme
-        </h1>
+        <FormHeading>
+          MALhub 2027 Tech Scholarship Application
+        </FormHeading>
 
         <p className="mt-3 text-base text-muted-foreground">
           Take the next step to become a highly sought-after tech enthusiast.
         </p>
+
+        <FeeNotice />
       </div>
 
       <Form {...form}>
@@ -404,8 +328,10 @@ export default function ScholarshipApplicationForm() {
                   </FormControl>
                   <div className="space-y-1 leading-none">
                     <FormLabel>
-                      I understand that the ₦29,500 application fee is
-                      non-refundable.
+                      I have read the fee information. I understand that I pay
+                      nothing to apply, and that if I am selected I must pay a
+                      one-time commitment fee of {COMMITMENT_FEE} to confirm my
+                      place. The fee is non-refundable.
                     </FormLabel>
                     <FormMessage />
                   </div>
@@ -451,9 +377,7 @@ export default function ScholarshipApplicationForm() {
             )}
           />
 
-          <Button type="submit" className="w-full" disabled={loading}>
-            {loading ? "Submitting..." : "Proceed to pay"}
-          </Button>
+          <SubmitButton loading={loading}>Submit application</SubmitButton>
         </form>
       </Form>
     </motion.div>
