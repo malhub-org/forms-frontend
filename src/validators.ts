@@ -13,33 +13,20 @@ export const formSchemaVirtual = z.object({
   phone: z.string().min(10, {
     message: "Please enter a valid phone number.",
   }),
-  course: z.enum(
-    [
-      "frontend_coding",
-      "backend_web_developer",
-      "ui_ux_design",
-      "data_analytics",
-      "product_management",
-      "cybersecurity",
-      "technical_writing",
-    ],
-    {
-      errorMap: () => ({
-        message: "Please select an option.",
-      }),
-    },
-  ),
+  courseId: z.string().min(1, {
+    message: "Please select an option.",
+  }),
   location: z.string().min(2, {
     message: "Location must be at least 2 characters.",
   }),
-  description: z.enum(
+  background: z.enum(
     [
-      "school_grad_uni_prep",
-      "school_grad_career_prep",
-      "uni_grad_career_enrichment",
-      "non_tech_switch",
-      "tech_advance",
-      "other",
+      "SCHOOL_GRAD_UNI_PREP",
+      "SCHOOL_GRAD_CAREER_PREP",
+      "UNI_GRAD_CAREER_ENRICHMENT",
+      "NON_TECH_SWITCH",
+      "TECH_ADVANCE",
+      "OTHER",
     ],
     {
       errorMap: () => ({
@@ -47,12 +34,12 @@ export const formSchemaVirtual = z.object({
       }),
     },
   ),
-  time: z.enum(
+  classTime: z.enum(
     [
-      "morning_10am_12pm",
-      "afternoon_1pm_3pm",
-      "evening_5pm_7pm",
-      "evening_7pm_9pm",
+      "MORNING_10AM_12PM",
+      "AFTERNOON_1PM_3PM",
+      "EVENING_5PM_7PM",
+      "EVENING_7PM_9PM",
     ],
     {
       errorMap: () => ({
@@ -62,13 +49,13 @@ export const formSchemaVirtual = z.object({
   ),
   source: z.enum(
     [
-      "whatsapp",
-      "instagram",
-      "twitter",
-      "linkedin",
-      "google",
-      "referral",
-      "other",
+      "WHATSAPP",
+      "INSTAGRAM",
+      "TWITTER",
+      "LINKEDIN",
+      "GOOGLE",
+      "REFERRAL",
+      "OTHER",
     ],
     {
       errorMap: () => ({
@@ -101,14 +88,14 @@ export const formSchemaOnsite = z.object({
   location: z.string().min(2, {
     message: "Location must be at least 2 characters.",
   }),
-  description: z.enum(
+  background: z.enum(
     [
-      "school_grad_uni_prep",
-      "school_grad_career_prep",
-      "uni_grad_career_enrichment",
-      "non_tech_switch",
-      "tech_advance",
-      "other",
+      "SCHOOL_GRAD_UNI_PREP",
+      "SCHOOL_GRAD_CAREER_PREP",
+      "UNI_GRAD_CAREER_ENRICHMENT",
+      "NON_TECH_SWITCH",
+      "TECH_ADVANCE",
+      "OTHER",
     ],
     {
       errorMap: () => ({
@@ -116,33 +103,18 @@ export const formSchemaOnsite = z.object({
       }),
     },
   ),
-  course: z.enum(
-    [
-      "cybersecurity",
-      "frontend",
-      "data_analysis",
-      "backend",
-      "fullstack_python",
-      "fullstack_nodejs",
-      "product_design",
-      "product_management",
-      "ui_ux_design_no_code",
-    ],
-    {
-      errorMap: () => ({
-        message: "Please select an option.",
-      }),
-    },
-  ),
+  courseId: z.string().min(1, {
+    message: "Please select an option.",
+  }),
   source: z.enum(
     [
-      "whatsapp",
-      "instagram",
-      "twitter",
-      "linkedin",
-      "google",
-      "referral",
-      "other",
+      "WHATSAPP",
+      "INSTAGRAM",
+      "TWITTER",
+      "LINKEDIN",
+      "GOOGLE",
+      "REFERRAL",
+      "OTHER",
     ],
     {
       errorMap: () => ({
@@ -168,12 +140,12 @@ export const formSchemaCoWorkingSpace = z.object({
   phone: z.string().min(10, {
     message: "Please enter a valid phone number.",
   }),
-  officeType: z.enum(["public_space", "private_space", "office_space"], {
+  officeType: z.enum(["PUBLIC_SPACE", "PRIVATE_SPACE", "OFFICE_SPACE"], {
     errorMap: () => ({
       message: "Please select an option.",
     }),
   }),
-  duration: z.enum(["monthly", "weekly", "daily"], {
+  duration: z.enum(["MONTHLY", "WEEKLY", "DAILY"], {
     errorMap: () => ({
       message: "Please select an option.",
     }),
@@ -189,7 +161,7 @@ const childSchema = z.object({
     .string()
     .min(1, "Child's age is required")
     .refine((val) => parseInt(val) >= 6, "Child must be at least 6 years old"),
-  gender: z.enum(["male", "female"], {
+  gender: z.enum(["MALE", "FEMALE"], {
     required_error: "Please select the child's gender",
   }),
 });
@@ -197,9 +169,9 @@ const childSchema = z.object({
 export const kidsVirtualProgrammeSchema = z.object({
   parentFullName: z.string().min(1, "Parent's full name is required"),
   parentEmail: z.string().email("Invalid email address"),
-  parentMobileNumber: z.string().min(1, "Parent's mobile number is required"),
-  cityOfResidence: z.string().min(1, "City of residence is required"),
-  preferredDateTime: z.enum(["morning", "afternoon"], {
+  parentPhone: z.string().min(1, "Parent's mobile number is required"),
+  city: z.string().min(1, "City of residence is required"),
+  preferredTime: z.enum(["MORNING", "AFTERNOON"], {
     required_error: "Please select your preferred time",
   }),
   numberOfChildren: z.enum(["1", "2", "3", "4", "5"], {
@@ -220,7 +192,7 @@ const physicalChildSchema = z.object({
     .string()
     .min(1, "Child's age is required")
     .refine((val) => parseInt(val) >= 5, "Child must be at least 5 years old"),
-  gender: z.enum(["male", "female"], {
+  gender: z.enum(["MALE", "FEMALE"], {
     required_error: "Please select the child's gender",
   }),
 });
@@ -228,8 +200,8 @@ const physicalChildSchema = z.object({
 export const kidsPhysicalProgrammeSchema = z.object({
   parentFullName: z.string().min(1, "Parent's full name is required"),
   parentEmail: z.string().email("Invalid email address"),
-  parentMobileNumber: z.string().min(1, "Parent's mobile number is required"),
-  cityOfResidence: z.string().min(1, "City of residence is required"),
+  parentPhone: z.string().min(1, "Parent's mobile number is required"),
+  city: z.string().min(1, "City of residence is required"),
   numberOfChildren: z.enum(["1", "2", "3", "4", "5"], {
     required_error: "Please select the number of children",
   }),
@@ -243,13 +215,8 @@ export const kidsPhysicalProgrammeSchema = z.object({
 });
 
 export const formSchemaScholarship = formSchemaVirtual
-  .omit({ time: true })
+  .omit({ classTime: true })
   .extend({
-    course: z.enum(["ai_automation", "cybersecurity", "data_analytics"], {
-      errorMap: () => ({
-        message: "Please select an option.",
-      }),
-    }),
     applicantDeclaration: z.boolean().refine((val) => val === true, {
       message: "You must accept the applicant declaration",
     }),

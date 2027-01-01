@@ -2,15 +2,20 @@
 
 import { useEffect, useState } from "react";
 import { CircleAlert, LoaderCircle } from "lucide-react";
-import { useScholarshipPayment } from "@/hooks/use-scholarship-payment";
 import { useToast } from "@/hooks/use-toast";
+import {
+  forgetPayment,
+  openCheckout,
+  rememberedPaymentId,
+} from "@/lib/payments";
 import { popup } from "@/lib/popup";
 import {
   acceptOffer,
   getOffer,
   RequestError,
   ScholarshipOffer,
-  verifyPayment,
+  startOfferPayment,
+  verifyOfferPayment,
 } from "@/lib/scholarship";
 import { Message, SupportEmail } from "./message";
 import OfferDetails from "./offer-details";
@@ -19,9 +24,14 @@ import OfferStatus from "./offer-status";
 const RECHECK_EVERY_MS = 5_000;
 const RECHECK_LIMIT = 60;
 
-export default function OfferPage({ token }: { token: string }) {
+export default function OfferPage({
+  token,
+  returning = false,
+}: {
+  token: string;
+  returning?: boolean;
+}) {
   const { toast } = useToast();
-  const { isReady, openPayment } = useScholarshipPayment();
   const [offer, setOffer] = useState<ScholarshipOffer | null>(null);
   const [problem, setProblem] = useState("");
   const [busy, setBusy] = useState(false);
@@ -29,23 +39,51 @@ export default function OfferPage({ token }: { token: string }) {
   useEffect(() => {
     const controller = new AbortController();
 
-    getOffer(token, controller.signal)
-      .then(setOffer)
-      .catch((error) => {
-        if (controller.signal.aborted) return;
-        setProblem(
-          error instanceof RequestError && error.status === 404
-            ? "This offer link is not valid. Please open the link in your email again."
-            : "We could not load your offer. Please check your connection and refresh the page."
+    const load = async () => {
+      let latest = await getOffer(token, controller.signal);
+      const paymentId = returning
+        ? rememberedPaymentId(latest.applicationId)
+        : null;
+      if (paymentId) {
+        latest = await verifyOfferPayment(token, paymentId).catch(
+          () => ({ ...latest, state: "PENDING" as const })
         );
-      });
+        if (latest.state !== "OPEN") forgetPayment(latest.applicationId);
+        if (latest.state === "CONFIRMED") {
+          void popup.fire({
+            icon: "success",
+            iconColor: "#1f7a45",
+            title: "Payment successful",
+            text: "Thank you for your payment! Your scholarship place is confirmed, and we have emailed your receipt.",
+            confirmButtonText: "OK",
+            allowOutsideClick: false,
+          });
+        } else if (latest.state === "OPEN") {
+          void popup.fire({
+            icon: "warning",
+            iconColor: "#ffc83d",
+            title: "Payment did not go through",
+            text: "You can try again before the deadline. If money left your account, do not pay again. Email hello@malhub.org and we will check it.",
+          });
+        }
+      }
+      if (!controller.signal.aborted) setOffer(latest);
+    };
+
+    load().catch((error) => {
+      if (controller.signal.aborted) return;
+      setProblem(
+        error instanceof RequestError && error.status === 404
+          ? "This offer link is not valid. Please open the link in your email again."
+          : "We could not load your offer. Please check your connection and refresh the page."
+      );
+    });
 
     return () => controller.abort();
-  }, [token]);
+  }, [token, returning]);
 
-  const isPending = offer?.state === "pending";
+  const isPending = offer?.state === "PENDING";
 
-  // Shows the result as soon as Paystack confirms, without a page refresh.
   useEffect(() => {
     if (!isPending) return;
     let checks = 0;
@@ -54,73 +92,30 @@ export default function OfferPage({ token }: { token: string }) {
       checks += 1;
       if (checks >= RECHECK_LIMIT) clearInterval(timer);
       const latest = await getOffer(token).catch(() => null);
-      if (latest?.state === "confirmed") setOffer(latest);
+      if (latest?.state === "CONFIRMED") setOffer(latest);
     }, RECHECK_EVERY_MS);
 
     return () => clearInterval(timer);
   }, [isPending, token]);
 
-  const checkPayment = async (reference: string) => {
-    setBusy(true);
-    try {
-      const checked = await verifyPayment(token, reference);
-      setOffer(checked);
-      if (checked.state === "confirmed") {
-        popup.fire({
-          icon: "success",
-          iconColor: "#1f7a45",
-          title: "Payment successful",
-          text: "Thank you for your payment! Your scholarship place is confirmed, and we have emailed your receipt.",
-          confirmButtonText: "OK",
-          allowOutsideClick: false,
-        });
-      } else if (checked.state === "open") {
-        popup.fire({
-          icon: "warning",
-          iconColor: "#ffc83d",
-          title: "Payment did not go through",
-          text: "You can try again before the deadline. If money left your account, do not pay again. Email hello@malhub.org and we will check it.",
-        });
-      }
-    } catch {
-      // The payment may still have worked, so never invite a second one here.
-      setOffer((current) => current && { ...current, state: "pending" });
-    } finally {
-      setBusy(false);
-    }
-  };
-
   const pay = async () => {
-    if (!isReady()) {
-      toast({
-        variant: "destructive",
-        description:
-          "The payment window is not ready yet. Please try again in a moment.",
-      });
-      return;
-    }
-
     setBusy(true);
     try {
-      const accepted = await acceptOffer(token);
-      setOffer(accepted);
-      openPayment(accepted, {
-        onPaid: checkPayment,
-        onClose: () =>
-          popup.fire({
-            icon: "warning",
-            iconColor: "#ffc83d",
-            title: "Payment incomplete",
-            text: "You closed the payment window before finishing. You can try again before the deadline. If money left your account, do not pay again. Email hello@malhub.org and we will check it.",
-          }),
-      });
+      await acceptOffer(token);
+      const started = await startOfferPayment(token);
+      if (!started.payment) {
+        setOffer(started);
+        throw new Error(
+          "The payment page could not be opened. Please try again."
+        );
+      }
+      openCheckout(started.applicationId, started.payment);
     } catch (error) {
       toast({
         variant: "destructive",
         description:
           error instanceof Error ? error.message : "Something went wrong",
       });
-    } finally {
       setBusy(false);
     }
   };
@@ -135,6 +130,6 @@ export default function OfferPage({ token }: { token: string }) {
     );
   }
   if (!offer) return <Message title="Loading your offer" icon={LoaderCircle} />;
-  if (offer.state !== "open") return <OfferStatus offer={offer} />;
+  if (offer.state !== "OPEN") return <OfferStatus offer={offer} />;
   return <OfferDetails offer={offer} busy={busy} onPay={pay} />;
 }

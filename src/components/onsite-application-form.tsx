@@ -23,7 +23,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { useProgramme } from "@/hooks/use-programme";
 import { useToast } from "@/hooks/use-toast";
+import { request } from "@/lib/api";
 import { formSchemaOnsite } from "@/validators";
 import { useState } from "react";
 import Link from "next/link";
@@ -32,6 +34,7 @@ import { Checkbox } from "./ui/checkbox";
 export default function OnsiteApplicationForm() {
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
+  const courses = useProgramme("ONSITE")?.courses ?? [];
 
   const form = useForm<z.infer<typeof formSchemaOnsite>>({
     resolver: zodResolver(formSchemaOnsite),
@@ -43,8 +46,8 @@ export default function OnsiteApplicationForm() {
       phone: "",
       guarantorPhone: "",
       location: "",
-      description: "" as unknown as undefined,
-      course: "" as unknown as undefined,
+      background: "" as unknown as undefined,
+      courseId: "" as unknown as undefined,
       source: "" as unknown as undefined,
     },
   });
@@ -53,26 +56,14 @@ export default function OnsiteApplicationForm() {
     setLoading(true);
 
     try {
-      const response = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL}onsite-applications`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(values),
-        },
-      );
-
-      const res = await response.json();
-
-      if (res.status === "error" || res.status === "fail") {
-        throw new Error(res.message);
-      }
+      await request("apply/onsite-applications", {
+        method: "POST",
+        body: JSON.stringify(values),
+      });
 
       toast({
         variant: "success",
-        description: res.message,
+        description: "Onsite application submitted successfully.",
       });
 
       form.reset();
@@ -80,11 +71,10 @@ export default function OnsiteApplicationForm() {
         window.location.reload();
       }, 500);
     } catch (error) {
-      console.log(error);
       toast({
         variant: "destructive",
         description:
-          error instanceof Error ? error.message : "something went wrong",
+          error instanceof Error ? error.message : "Something went wrong",
       });
     } finally {
       setLoading(false);
@@ -210,7 +200,7 @@ export default function OnsiteApplicationForm() {
           />
           <FormField
             control={form.control}
-            name="description"
+            name="background"
             render={({ field }) => (
               <FormItem>
                 <FormLabel>What best describes you?</FormLabel>
@@ -222,36 +212,36 @@ export default function OnsiteApplicationForm() {
                   </FormControl>
                   <SelectContent className="max-w-[350px] lg:max-w-full">
                     <SelectItem
-                      value="school_grad_uni_prep"
+                      value="SCHOOL_GRAD_UNI_PREP"
                       className="whitespace-normal"
                     >
                       School graduates looking for University Preparations
                     </SelectItem>
                     <SelectItem
-                      value="school_grad_career_prep"
+                      value="SCHOOL_GRAD_CAREER_PREP"
                       className="whitespace-normal"
                     >
                       School graduates looking for Career Preparations
                     </SelectItem>
                     <SelectItem
-                      value="uni_grad_career_enrichment"
+                      value="UNI_GRAD_CAREER_ENRICHMENT"
                       className="whitespace-normal"
                     >
                       University graduates looking for Career Enrichment
                     </SelectItem>
                     <SelectItem
-                      value="non_tech_switch"
+                      value="NON_TECH_SWITCH"
                       className="whitespace-normal"
                     >
                       Non-tech workers want to switch career
                     </SelectItem>
                     <SelectItem
-                      value="tech_advance"
+                      value="TECH_ADVANCE"
                       className="whitespace-normal"
                     >
                       Tech workers want to advance career
                     </SelectItem>
-                    <SelectItem value="other" className="whitespace-normal">
+                    <SelectItem value="OTHER" className="whitespace-normal">
                       Other
                     </SelectItem>
                   </SelectContent>
@@ -262,7 +252,7 @@ export default function OnsiteApplicationForm() {
           />
           <FormField
             control={form.control}
-            name="course"
+            name="courseId"
             render={({ field }) => (
               <FormItem>
                 <FormLabel>Choose your preferred course</FormLabel>
@@ -273,54 +263,15 @@ export default function OnsiteApplicationForm() {
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent className="max-w-[350px] lg:max-w-full">
-                    <SelectItem
-                      value="cybersecurity"
-                      className="whitespace-normal"
-                    >
-                      Cybersecurity
-                    </SelectItem>
-                    <SelectItem value="frontend" className="whitespace-normal">
-                      Frontend Development
-                    </SelectItem>
-                    <SelectItem
-                      value="data_analysis"
-                      className="whitespace-normal"
-                    >
-                      Data Analysis
-                    </SelectItem>
-                    <SelectItem value="backend" className="whitespace-normal">
-                      Backend Development
-                    </SelectItem>
-                    <SelectItem
-                      value="fullstack_python"
-                      className="whitespace-normal"
-                    >
-                      Full Stack Development (Python)
-                    </SelectItem>
-                    <SelectItem
-                      value="fullstack_nodejs"
-                      className="whitespace-normal"
-                    >
-                      Full Stack Development (NodeJs)
-                    </SelectItem>
-                    <SelectItem
-                      value="product_design"
-                      className="whitespace-normal"
-                    >
-                      Product Design (UIUX)
-                    </SelectItem>
-                    <SelectItem
-                      value="product_management"
-                      className="whitespace-normal"
-                    >
-                      Product Management
-                    </SelectItem>
-                    <SelectItem
-                      value="ui_ux_design_no_code"
-                      className="whitespace-normal"
-                    >
-                      UI/UX Design & No-Code Development
-                    </SelectItem>
+                    {courses.map(({ courseId, title }) => (
+                      <SelectItem
+                        key={courseId}
+                        value={courseId}
+                        className="whitespace-normal"
+                      >
+                        {title}
+                      </SelectItem>
+                    ))}
                   </SelectContent>
                 </Select>
                 <FormMessage />
@@ -340,25 +291,25 @@ export default function OnsiteApplicationForm() {
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent className="max-w-[350px] lg:max-w-full">
-                    <SelectItem value="whatsapp" className="whitespace-normal">
+                    <SelectItem value="WHATSAPP" className="whitespace-normal">
                       WhatsApp
                     </SelectItem>
-                    <SelectItem value="instagram" className="whitespace-normal">
+                    <SelectItem value="INSTAGRAM" className="whitespace-normal">
                       Instagram
                     </SelectItem>
-                    <SelectItem value="twitter" className="whitespace-normal">
+                    <SelectItem value="TWITTER" className="whitespace-normal">
                       Twitter
                     </SelectItem>
-                    <SelectItem value="linkedin" className="whitespace-normal">
+                    <SelectItem value="LINKEDIN" className="whitespace-normal">
                       LinkedIn
                     </SelectItem>
-                    <SelectItem value="google" className="whitespace-normal">
+                    <SelectItem value="GOOGLE" className="whitespace-normal">
                       Google Search
                     </SelectItem>
-                    <SelectItem value="referral" className="whitespace-normal">
+                    <SelectItem value="REFERRAL" className="whitespace-normal">
                       Referral
                     </SelectItem>
-                    <SelectItem value="other" className="whitespace-normal">
+                    <SelectItem value="OTHER" className="whitespace-normal">
                       Other
                     </SelectItem>
                   </SelectContent>

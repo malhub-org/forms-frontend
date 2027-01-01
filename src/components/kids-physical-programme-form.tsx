@@ -2,6 +2,7 @@
 
 import { Checkbox } from "@/components/ui/checkbox";
 import { useToast } from "@/hooks/use-toast";
+import { request } from "@/lib/api";
 import { KidsPhysicalProgrammeApplication } from "@/types/application";
 import { kidsPhysicalProgrammeSchema } from "@/validators";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -10,6 +11,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useFieldArray, useForm } from "react-hook-form";
 import KidsImportantRead from "./kids-important-read";
+import { useProgramme } from "@/hooks/use-programme";
 import FormHeading from "@/components/form-heading";
 import SubmitButton from "@/components/submit-button";
 import {
@@ -32,16 +34,17 @@ import {
 
 export default function KidsPhysicalProgrammeForm() {
   const { toast } = useToast();
+  const programme = useProgramme("KIDS_PHYSICAL");
   const [loading, setLoading] = useState(false);
   const form = useForm<KidsPhysicalProgrammeApplication>({
     resolver: zodResolver(kidsPhysicalProgrammeSchema),
     defaultValues: {
       parentFullName: "",
       parentEmail: "",
-      parentMobileNumber: "",
-      cityOfResidence: "",
+      parentPhone: "",
+      city: "",
       numberOfChildren: "1",
-      children: [{ fullName: "", age: "", gender: "male" }],
+      children: [{ fullName: "", age: "", gender: "MALE" }],
       agreeToTerms: false,
       confirmChildAge: false,
     },
@@ -56,26 +59,18 @@ export default function KidsPhysicalProgrammeForm() {
     setLoading(true);
 
     try {
-      const response = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL}kids-physical-applications`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(values),
-        }
-      );
-
-      const res = await response.json();
-
-      if (res.status === "error" || res.status === "fail") {
-        throw new Error(res.message);
-      }
+      await request("apply/kids-applications", {
+        method: "POST",
+        body: JSON.stringify({
+          ...values,
+          numberOfChildren: undefined,
+          programmeKey: "KIDS_PHYSICAL",
+        }),
+      });
 
       toast({
         variant: "success",
-        description: res.message,
+        description: "Kids physical application submitted successfully.",
       });
 
       form.reset();
@@ -84,11 +79,10 @@ export default function KidsPhysicalProgrammeForm() {
         window.location.reload();
       }, 500);
     } catch (error) {
-      console.log(error);
       toast({
         variant: "destructive",
         description:
-          error instanceof Error ? error.message : "something went wrong",
+          error instanceof Error ? error.message : "Something went wrong",
       });
     } finally {
       setLoading(false);
@@ -103,7 +97,7 @@ export default function KidsPhysicalProgrammeForm() {
 
     if (numChildren > currentLength) {
       for (let i = currentLength; i < numChildren; i++) {
-        append({ fullName: "", age: "", gender: "male" });
+        append({ fullName: "", age: "", gender: "MALE" });
       }
     } else if (numChildren < currentLength) {
       for (let i = currentLength - 1; i >= numChildren; i--) {
@@ -131,7 +125,7 @@ export default function KidsPhysicalProgrammeForm() {
           </p>
         </div>
 
-        <KidsImportantRead type="physical" />
+        <KidsImportantRead type="physical" programme={programme} />
       </div>
 
       <Form {...form}>
@@ -166,7 +160,7 @@ export default function KidsPhysicalProgrammeForm() {
 
           <FormField
             control={form.control}
-            name="parentMobileNumber"
+            name="parentPhone"
             render={({ field }) => (
               <FormItem>
                 <FormLabel>Parent&apos;s mobile number</FormLabel>
@@ -180,7 +174,7 @@ export default function KidsPhysicalProgrammeForm() {
 
           <FormField
             control={form.control}
-            name="cityOfResidence"
+            name="city"
             render={({ field }) => (
               <FormItem>
                 <FormLabel>City of residence</FormLabel>
@@ -271,13 +265,13 @@ export default function KidsPhysicalProgrammeForm() {
                         >
                           <FormItem className="flex items-center space-x-3 space-y-0">
                             <FormControl>
-                              <RadioGroupItem value="male" />
+                              <RadioGroupItem value="MALE" />
                             </FormControl>
                             <FormLabel className="font-normal">Male</FormLabel>
                           </FormItem>
                           <FormItem className="flex items-center space-x-3 space-y-0">
                             <FormControl>
-                              <RadioGroupItem value="female" />
+                              <RadioGroupItem value="FEMALE" />
                             </FormControl>
                             <FormLabel className="font-normal">
                               Female

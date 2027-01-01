@@ -27,11 +27,11 @@ export default function OfferDetails({
   busy: boolean;
   onPay: () => void;
 }) {
-  const price = formatPrice(offer.price);
+  const price = formatPrice(offer.priceMinor);
   const details = [
     { icon: User, label: "Name", value: `${offer.firstName} ${offer.lastName}` },
     { icon: Mail, label: "Email", value: offer.email },
-    { icon: GraduationCap, label: "Course", value: offer.course },
+    { icon: GraduationCap, label: "Course", value: offer.courseTitle },
     { icon: Hash, label: "Reference", value: offer.reference },
     { icon: BadgeCheck, label: "Tuition", value: "100% funded" },
   ];
@@ -48,10 +48,10 @@ export default function OfferDetails({
         </div>
 
         <div className="p-5 sm:p-8">
-          {offer.course !== offer.requestedCourse && (
+          {offer.courseTitle !== offer.requestedCourseTitle && (
             <p className="mb-6 rounded-[18px] bg-soft p-4 text-sm">
-              You applied for {offer.requestedCourse}, but this offer is for{" "}
-              <strong>{offer.course}</strong>. If you have questions about this,
+              You applied for {offer.requestedCourseTitle}, but this offer is for{" "}
+              <strong>{offer.courseTitle}</strong>. If you have questions about this,
               email <SupportEmail /> before you pay.
             </p>
           )}
@@ -82,7 +82,9 @@ export default function OfferDetails({
                 className="mt-0.5 h-4 w-4 shrink-0"
                 aria-hidden="true"
               />
-              Pay by {formatDeadline(offer.deadline)}
+              {offer.deadline
+                ? `Pay by ${formatDeadline(offer.deadline)}`
+                : "Pay before the programme starts"}
             </p>
           </div>
 

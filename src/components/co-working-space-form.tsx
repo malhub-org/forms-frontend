@@ -24,6 +24,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
+import { request } from "@/lib/api";
 import { formSchemaCoWorkingSpace } from "@/validators";
 import { useState } from "react";
 import Link from "next/link";
@@ -50,26 +51,14 @@ export default function CoWorkingSpaceForm() {
     setLoading(true);
 
     try {
-      const response = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL}workspaces`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(values),
-        }
-      );
-
-      const res = await response.json();
-
-      if (res.status === "error" || res.status === "fail") {
-        throw new Error(res.message);
-      }
+      await request("workspace/bookings", {
+        method: "POST",
+        body: JSON.stringify(values),
+      });
 
       toast({
         variant: "success",
-        description: res.message,
+        description: "Co-work space booked successfully.",
       });
 
       form.reset();
@@ -77,11 +66,10 @@ export default function CoWorkingSpaceForm() {
         window.location.reload();
       }, 500);
     } catch (error) {
-      console.log(error);
       toast({
         variant: "destructive",
         description:
-          error instanceof Error ? error.message : "something went wrong",
+          error instanceof Error ? error.message : "Something went wrong",
       });
     } finally {
       setLoading(false);
@@ -174,9 +162,9 @@ export default function CoWorkingSpaceForm() {
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent>
-                    <SelectItem value="public_space">Public Space</SelectItem>
-                    <SelectItem value="private_space">Private Space</SelectItem>
-                    <SelectItem value="office_space">Office Space</SelectItem>
+                    <SelectItem value="PUBLIC_SPACE">Public Space</SelectItem>
+                    <SelectItem value="PRIVATE_SPACE">Private Space</SelectItem>
+                    <SelectItem value="OFFICE_SPACE">Office Space</SelectItem>
                   </SelectContent>
                 </Select>
                 <FormMessage />
@@ -196,9 +184,9 @@ export default function CoWorkingSpaceForm() {
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent>
-                    <SelectItem value="monthly">Monthly</SelectItem>
-                    <SelectItem value="weekly">Weekly</SelectItem>
-                    <SelectItem value="daily">Daily</SelectItem>
+                    <SelectItem value="MONTHLY">Monthly</SelectItem>
+                    <SelectItem value="WEEKLY">Weekly</SelectItem>
+                    <SelectItem value="DAILY">Daily</SelectItem>
                   </SelectContent>
                 </Select>
                 <FormMessage />

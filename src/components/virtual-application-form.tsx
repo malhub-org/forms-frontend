@@ -23,17 +23,24 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { useProgramme } from "@/hooks/use-programme";
 import { useToast } from "@/hooks/use-toast";
 import { formSchemaVirtual } from "@/validators";
-import { useEffect, useState } from "react";
-import { popup } from "@/lib/popup";
+import { useState } from "react";
 import Link from "next/link";
-import { PaystackConfig } from "@/types/paystack";
+import { request } from "@/lib/api";
+import {
+  openCheckout,
+  startPayment,
+  SubmittedApplication,
+} from "@/lib/payments";
 import { Checkbox } from "./ui/checkbox";
 
 export default function VirtualApplicationForm() {
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
+  const programme = useProgramme("VIRTUAL");
+  const courses = programme?.courses ?? [];
 
   const form = useForm<z.infer<typeof formSchemaVirtual>>({
     resolver: zodResolver(formSchemaVirtual),
@@ -43,128 +50,30 @@ export default function VirtualApplicationForm() {
       email: "",
       phone: "",
       location: "",
-      description: "" as unknown as undefined,
-      course: "" as unknown as undefined,
-      time: "" as unknown as undefined,
+      background: "" as unknown as undefined,
+      courseId: "" as unknown as undefined,
+      classTime: "" as unknown as undefined,
       source: "" as unknown as undefined,
       agreeToTerms: false,
     },
   });
 
-  const config: PaystackConfig = {
-    reference: new Date().getTime().toString(),
-    email: form.getValues().email,
-    firstName: form.getValues().firstName,
-    lastName: form.getValues().lastName,
-    amount: 9950000,
-    key: process.env.NEXT_PUBLIC_PAYSTACK_PUBLIC_KEY!,
-    metadata: {
-      custom_fields: [
-        {
-          display_name: "applicationId",
-          value: "",
-          variable_name: "applicationId",
-        },
-      ],
-    },
-  };
-
-  useEffect(() => {
-    const script = document.createElement("script");
-    script.src = "https://js.paystack.co/v1/inline.js";
-    script.async = true;
-    document.body.appendChild(script);
-
-    return () => {
-      document.body.removeChild(script);
-    };
-  }, []);
-
-  const handlePayment = (config: PaystackConfig) => {
-    const handler = window.PaystackPop.setup({
-      ...config,
-      currency: "NGN",
-      callback: function () {
-        popup.fire({
-          icon: "success",
-          iconColor: "#1f7a45",
-          title: "Payment successful",
-          text: "Thank you for your payment! We'd get in touch with you soon.",
-          confirmButtonText: "OK",
-          allowOutsideClick: false,
-        }).then((result) => {
-          if (result.isConfirmed) {
-            setTimeout(() => {
-              window.location.reload();
-            }, 500);
-          }
-        });
-
-        form.reset();
-      },
-      onClose: () => {
-        popup.fire({
-          icon: "warning",
-          iconColor: "#ffc83d",
-          title: "Payment incomplete",
-          text: "You closed the payment dialog before completing the transaction. Please try again if you want to proceed.",
-        });
-      },
-    });
-
-    handler.openIframe();
-  };
-
   async function onSubmit(values: z.infer<typeof formSchemaVirtual>) {
     setLoading(true);
 
     try {
-      const response = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL}virtual-applications`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(values),
-        }
+      const submitted = await request<SubmittedApplication>(
+        "apply/virtual-applications",
+        { method: "POST", body: JSON.stringify(values) }
       );
-
-      const res = await response.json();
-
-      if (res.status === "error" || res.status === "fail") {
-        throw new Error(res.message);
-      }
-
-      const applicationId = res.data._id;
-
-      const updatedConfig = {
-        ...config,
-        metadata: {
-          custom_fields: [
-            {
-              display_name: "applicationId",
-              value: applicationId,
-              variable_name: "applicationId",
-            },
-            {
-              display_name: "applicationType",
-              value: "virtual",
-              variable_name: "applicationType",
-            },
-          ],
-        },
-      };
-
-      handlePayment(updatedConfig);
+      const payment = await startPayment("virtual-applications", submitted.id);
+      openCheckout(submitted.id, payment);
     } catch (error) {
-      console.log(error);
       toast({
         variant: "destructive",
         description:
           error instanceof Error ? error.message : "Something went wrong",
       });
-    } finally {
       setLoading(false);
     }
   }
@@ -263,7 +172,7 @@ export default function VirtualApplicationForm() {
           </div>
           <FormField
             control={form.control}
-            name="description"
+            name="background"
             render={({ field }) => (
               <FormItem>
                 <FormLabel>What best describes you?</FormLabel>
@@ -275,36 +184,36 @@ export default function VirtualApplicationForm() {
                   </FormControl>
                   <SelectContent className="max-w-[350px] lg:max-w-full">
                     <SelectItem
-                      value="school_grad_uni_prep"
+                      value="SCHOOL_GRAD_UNI_PREP"
                       className="whitespace-normal"
                     >
                       School graduates looking for University Preparations
                     </SelectItem>
                     <SelectItem
-                      value="school_grad_career_prep"
+                      value="SCHOOL_GRAD_CAREER_PREP"
                       className="whitespace-normal"
                     >
                       School graduates looking for Career Preparations
                     </SelectItem>
                     <SelectItem
-                      value="uni_grad_career_enrichment"
+                      value="UNI_GRAD_CAREER_ENRICHMENT"
                       className="whitespace-normal"
                     >
                       University graduates looking for Career Enrichment
                     </SelectItem>
                     <SelectItem
-                      value="non_tech_switch"
+                      value="NON_TECH_SWITCH"
                       className="whitespace-normal"
                     >
                       Non-tech workers want to switch career
                     </SelectItem>
                     <SelectItem
-                      value="tech_advance"
+                      value="TECH_ADVANCE"
                       className="whitespace-normal"
                     >
                       Tech workers want to advance career
                     </SelectItem>
-                    <SelectItem value="other" className="whitespace-normal">
+                    <SelectItem value="OTHER" className="whitespace-normal">
                       Other
                     </SelectItem>
                   </SelectContent>
@@ -315,7 +224,7 @@ export default function VirtualApplicationForm() {
           />
           <FormField
             control={form.control}
-            name="course"
+            name="courseId"
             render={({ field }) => (
               <FormItem>
                 <FormLabel>Choose your preferred course</FormLabel>
@@ -326,48 +235,15 @@ export default function VirtualApplicationForm() {
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent className="max-w-[350px] lg:max-w-full">
-                    <SelectItem
-                      value="frontend_coding"
-                      className="whitespace-normal"
-                    >
-                      Frontend Coding
-                    </SelectItem>
-                    <SelectItem
-                      value="backend_web_developer"
-                      className="whitespace-normal"
-                    >
-                      Backend Web Developer
-                    </SelectItem>
-                    <SelectItem
-                      value="ui_ux_design"
-                      className="whitespace-normal"
-                    >
-                      UI/UX Design
-                    </SelectItem>
-                    <SelectItem
-                      value="data_analytics"
-                      className="whitespace-normal"
-                    >
-                      Data Analytics
-                    </SelectItem>
-                    <SelectItem
-                      value="product_management"
-                      className="whitespace-normal"
-                    >
-                      Product Management
-                    </SelectItem>
-                    <SelectItem
-                      value="cybersecurity"
-                      className="whitespace-normal"
-                    >
-                      Cybersecurity
-                    </SelectItem>
-                    <SelectItem
-                      value="technical_writing"
-                      className="whitespace-normal"
-                    >
-                      Technical Writing
-                    </SelectItem>
+                    {courses.map(({ courseId, title }) => (
+                      <SelectItem
+                        key={courseId}
+                        value={courseId}
+                        className="whitespace-normal"
+                      >
+                        {title}
+                      </SelectItem>
+                    ))}
                   </SelectContent>
                 </Select>
                 <FormMessage />
@@ -376,7 +252,7 @@ export default function VirtualApplicationForm() {
           />
           <FormField
             control={form.control}
-            name="time"
+            name="classTime"
             render={({ field }) => (
               <FormItem>
                 <FormLabel>Preferred time</FormLabel>
@@ -388,22 +264,22 @@ export default function VirtualApplicationForm() {
                   </FormControl>
                   <SelectContent className="max-w-[350px] lg:max-w-full">
                     <SelectItem
-                      value="morning_10am_12pm"
+                      value="MORNING_10AM_12PM"
                       className="whitespace-normal"
                     >
                       Morning - 10:00 AM - 12:00 PM WAT
                     </SelectItem>
-                    <SelectItem value="afternoon_1pm_3pm">
+                    <SelectItem value="AFTERNOON_1PM_3PM">
                       Afternoon - 01:00 PM - 03:00 PM WAT
                     </SelectItem>
                     <SelectItem
-                      value="evening_5pm_7pm"
+                      value="EVENING_5PM_7PM"
                       className="whitespace-normal"
                     >
                       Evening - 5:00 PM - 7:00 PM WAT
                     </SelectItem>
                     <SelectItem
-                      value="evening_7pm_9pm"
+                      value="EVENING_7PM_9PM"
                       className="whitespace-normal"
                     >
                       Evening - 7:00 PM - 9:00 PM WAT
@@ -427,22 +303,22 @@ export default function VirtualApplicationForm() {
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent className="max-w-[350px] lg:max-w-full">
-                    <SelectItem value="whatsapp" className="whitespace-normal">
+                    <SelectItem value="WHATSAPP" className="whitespace-normal">
                       WhatsApp
                     </SelectItem>
-                    <SelectItem value="instagram" className="whitespace-normal">
+                    <SelectItem value="INSTAGRAM" className="whitespace-normal">
                       Instagram
                     </SelectItem>
-                    <SelectItem value="twitter" className="whitespace-normal">
+                    <SelectItem value="TWITTER" className="whitespace-normal">
                       Twitter
                     </SelectItem>
-                    <SelectItem value="linkedin" className="whitespace-normal">
+                    <SelectItem value="LINKEDIN" className="whitespace-normal">
                       LinkedIn
                     </SelectItem>
-                    <SelectItem value="google" className="whitespace-normal">
+                    <SelectItem value="GOOGLE" className="whitespace-normal">
                       Google
                     </SelectItem>
-                    <SelectItem value="other" className="whitespace-normal">
+                    <SelectItem value="OTHER" className="whitespace-normal">
                       Other
                     </SelectItem>
                   </SelectContent>

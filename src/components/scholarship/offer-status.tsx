@@ -7,14 +7,14 @@ import {
 import { Message, SupportEmail } from "./message";
 
 export default function OfferStatus({ offer }: { offer: ScholarshipOffer }) {
-  const { firstName, course, reference, price, deadline, state } = offer;
+  const { firstName, courseTitle, reference, priceMinor, deadline, state } = offer;
 
-  if (state === "confirmed") {
+  if (state === "CONFIRMED") {
     return (
       <Message title="Your place is confirmed" icon={Check} tone="success">
         <p>
-          Thank you, {firstName}. We have your {formatPrice(price)} commitment
-          fee, and your scholarship place for {course} is confirmed.
+          Thank you, {firstName}. We have your {formatPrice(priceMinor)} commitment
+          fee, and your scholarship place for {courseTitle} is confirmed.
         </p>
         <p>
           We have emailed your receipt. Next, we will email you your start
@@ -28,7 +28,7 @@ export default function OfferStatus({ offer }: { offer: ScholarshipOffer }) {
     );
   }
 
-  if (state === "pending") {
+  if (state === "PENDING") {
     return (
       <Message title="We are checking your payment" icon={Clock} tone="notice">
         <p>
@@ -43,12 +43,14 @@ export default function OfferStatus({ offer }: { offer: ScholarshipOffer }) {
     );
   }
 
-  if (state === "expired") {
+  if (state === "EXPIRED") {
     return (
       <Message title="This offer has expired" icon={CalendarX2}>
         <p>
-          The deadline to pay was {formatDeadline(deadline)}. Please do not make
-          a payment now.
+          {deadline
+            ? `The deadline to pay was ${formatDeadline(deadline)}.`
+            : "The deadline to pay has passed."}{" "}
+          Please do not make a payment now.
         </p>
         <p>
           If you have already paid, or something stopped you from paying, email{" "}

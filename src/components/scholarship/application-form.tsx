@@ -22,22 +22,29 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { useProgramme } from "@/hooks/use-programme";
 import { useToast } from "@/hooks/use-toast";
 import { formSchemaScholarship } from "@/validators";
 import { useState } from "react";
 import { popup } from "@/lib/popup";
 import {
-  COMMITMENT_FEE,
+  formatPrice,
   ScholarshipAnswers,
   submitApplication,
 } from "@/lib/scholarship";
 import Link from "next/link";
 import { Checkbox } from "@/components/ui/checkbox";
+import ApplicationsClosed from "./applications-closed";
 import FeeNotice from "./fee-notice";
 
 export default function ScholarshipApplicationForm() {
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
+  const programme = useProgramme("SCHOLARSHIP");
+  const courses = programme?.courses ?? [];
+  const fee = programme?.priceMinor
+    ? `a one-time commitment fee of ${formatPrice(programme.priceMinor)}`
+    : "a one-time commitment fee";
 
   const form = useForm<ScholarshipAnswers>({
     resolver: zodResolver(formSchemaScholarship),
@@ -47,8 +54,8 @@ export default function ScholarshipApplicationForm() {
       email: "",
       phone: "",
       location: "",
-      description: "" as unknown as undefined,
-      course: "" as unknown as undefined,
+      background: "" as unknown as undefined,
+      courseId: "" as unknown as undefined,
       source: "" as unknown as undefined,
       applicantDeclaration: false,
       agreeToTerms: false,
@@ -90,6 +97,10 @@ export default function ScholarshipApplicationForm() {
     }
   }
 
+  if (programme && !programme.applicationsOpen && programme.applicationDeadline) {
+    return <ApplicationsClosed deadline={programme.applicationDeadline} />;
+  }
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -106,7 +117,7 @@ export default function ScholarshipApplicationForm() {
           Take the next step to become a highly sought-after tech enthusiast.
         </p>
 
-        <FeeNotice />
+        <FeeNotice fee={fee} />
       </div>
 
       <Form {...form}>
@@ -186,7 +197,7 @@ export default function ScholarshipApplicationForm() {
           </div>
           <FormField
             control={form.control}
-            name="description"
+            name="background"
             render={({ field }) => (
               <FormItem>
                 <FormLabel>What best describes you?</FormLabel>
@@ -198,36 +209,36 @@ export default function ScholarshipApplicationForm() {
                   </FormControl>
                   <SelectContent className="max-w-[350px] lg:max-w-full">
                     <SelectItem
-                      value="school_grad_uni_prep"
+                      value="SCHOOL_GRAD_UNI_PREP"
                       className="whitespace-normal"
                     >
                       School graduates looking for University Preparations
                     </SelectItem>
                     <SelectItem
-                      value="school_grad_career_prep"
+                      value="SCHOOL_GRAD_CAREER_PREP"
                       className="whitespace-normal"
                     >
                       School graduates looking for Career Preparations
                     </SelectItem>
                     <SelectItem
-                      value="uni_grad_career_enrichment"
+                      value="UNI_GRAD_CAREER_ENRICHMENT"
                       className="whitespace-normal"
                     >
                       University graduates looking for Career Enrichment
                     </SelectItem>
                     <SelectItem
-                      value="non_tech_switch"
+                      value="NON_TECH_SWITCH"
                       className="whitespace-normal"
                     >
                       Non-tech workers want to switch career
                     </SelectItem>
                     <SelectItem
-                      value="tech_advance"
+                      value="TECH_ADVANCE"
                       className="whitespace-normal"
                     >
                       Tech workers want to advance career
                     </SelectItem>
-                    <SelectItem value="other" className="whitespace-normal">
+                    <SelectItem value="OTHER" className="whitespace-normal">
                       Other
                     </SelectItem>
                   </SelectContent>
@@ -238,7 +249,7 @@ export default function ScholarshipApplicationForm() {
           />
           <FormField
             control={form.control}
-            name="course"
+            name="courseId"
             render={({ field }) => (
               <FormItem>
                 <FormLabel>Choose your preferred course</FormLabel>
@@ -249,24 +260,15 @@ export default function ScholarshipApplicationForm() {
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent className="max-w-[350px] lg:max-w-full">
-                    <SelectItem
-                      value="ai_automation"
-                      className="whitespace-normal"
-                    >
-                      AI & Automation
-                    </SelectItem>
-                    <SelectItem
-                      value="cybersecurity"
-                      className="whitespace-normal"
-                    >
-                      Cybersecurity
-                    </SelectItem>
-                    <SelectItem
-                      value="data_analytics"
-                      className="whitespace-normal"
-                    >
-                      Data Analysis
-                    </SelectItem>
+                    {courses.map(({ courseId, title }) => (
+                      <SelectItem
+                        key={courseId}
+                        value={courseId}
+                        className="whitespace-normal"
+                      >
+                        {title}
+                      </SelectItem>
+                    ))}
                   </SelectContent>
                 </Select>
                 <FormMessage />
@@ -286,22 +288,22 @@ export default function ScholarshipApplicationForm() {
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent className="max-w-[350px] lg:max-w-full">
-                    <SelectItem value="whatsapp" className="whitespace-normal">
+                    <SelectItem value="WHATSAPP" className="whitespace-normal">
                       WhatsApp
                     </SelectItem>
-                    <SelectItem value="instagram" className="whitespace-normal">
+                    <SelectItem value="INSTAGRAM" className="whitespace-normal">
                       Instagram
                     </SelectItem>
-                    <SelectItem value="twitter" className="whitespace-normal">
+                    <SelectItem value="TWITTER" className="whitespace-normal">
                       Twitter
                     </SelectItem>
-                    <SelectItem value="linkedin" className="whitespace-normal">
+                    <SelectItem value="LINKEDIN" className="whitespace-normal">
                       LinkedIn
                     </SelectItem>
-                    <SelectItem value="google" className="whitespace-normal">
+                    <SelectItem value="GOOGLE" className="whitespace-normal">
                       Google
                     </SelectItem>
-                    <SelectItem value="other" className="whitespace-normal">
+                    <SelectItem value="OTHER" className="whitespace-normal">
                       Other
                     </SelectItem>
                   </SelectContent>
@@ -329,9 +331,8 @@ export default function ScholarshipApplicationForm() {
                   <div className="space-y-1 leading-none">
                     <FormLabel>
                       I have read the fee information. I understand that I pay
-                      nothing to apply, and that if I am selected I must pay a
-                      one-time commitment fee of {COMMITMENT_FEE} to confirm my
-                      place. The fee is non-refundable.
+                      nothing to apply, and that if I am selected I must pay{" "}
+                      {fee} to confirm my place. The fee is non-refundable.
                     </FormLabel>
                     <FormMessage />
                   </div>

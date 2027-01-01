@@ -19,7 +19,6 @@ const TONES = {
   neutral: "bg-soft text-primary",
 };
 
-// A message in place of the offer. It takes focus, so screen readers announce the change.
 export function Message({
   title,
   icon: Icon,

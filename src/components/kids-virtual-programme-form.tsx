@@ -27,98 +27,34 @@ import { KidsVirtualProgrammeApplication } from "@/types/application";
 import { kidsVirtualProgrammeSchema } from "@/validators";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { PaystackConfig } from "@/types/paystack";
-import { popup } from "@/lib/popup";
+import { request } from "@/lib/api";
+import {
+  openCheckout,
+  startPayment,
+  SubmittedApplication,
+} from "@/lib/payments";
 import { motion } from "framer-motion";
 import KidsImportantRead from "./kids-important-read";
+import { useProgramme } from "@/hooks/use-programme";
 
 export default function KidsVirtualProgrammeForm() {
   const { toast } = useToast();
+  const programme = useProgramme("KIDS_VIRTUAL");
   const [loading, setLoading] = useState(false);
   const form = useForm<KidsVirtualProgrammeApplication>({
     resolver: zodResolver(kidsVirtualProgrammeSchema),
     defaultValues: {
       parentFullName: "",
       parentEmail: "",
-      parentMobileNumber: "",
-      cityOfResidence: "",
-      preferredDateTime: "morning",
+      parentPhone: "",
+      city: "",
+      preferredTime: "MORNING",
       numberOfChildren: "1",
-      children: [{ fullName: "", age: "", gender: "male" }],
+      children: [{ fullName: "", age: "", gender: "MALE" }],
       agreeToTerms: false,
       confirmChildAge: false,
     },
   });
-
-  const calculateAmount = (numberOfChildren: string) => {
-    const count = parseInt(numberOfChildren);
-    if (count === 1) {
-      return 60000 * 100;
-    }
-    return count * (59000 * 100);
-  };
-
-  const config: PaystackConfig = {
-    reference: new Date().getTime().toString(),
-    email: form.getValues().parentEmail,
-    firstName: form.getValues().parentFullName,
-    lastName: "",
-    amount: calculateAmount(form.getValues().numberOfChildren),
-    key: process.env.NEXT_PUBLIC_PAYSTACK_PUBLIC_KEY!,
-    metadata: {
-      custom_fields: [
-        {
-          display_name: "applicationId",
-          value: "",
-          variable_name: "applicationId",
-        },
-      ],
-    },
-  };
-
-  useEffect(() => {
-    const script = document.createElement("script");
-    script.src = "https://js.paystack.co/v1/inline.js";
-    script.async = true;
-    document.body.appendChild(script);
-
-    return () => {
-      document.body.removeChild(script);
-    };
-  }, []);
-
-  const handlePayment = (config: PaystackConfig) => {
-    const handler = window.PaystackPop.setup({
-      ...config,
-      currency: "NGN",
-      callback: function () {
-        popup.fire({
-          icon: "success",
-          iconColor: "#1f7a45",
-          title: "Payment successful",
-          text: "Thank you for your payment! We'd get in touch with you soon.",
-        }).then((result) => {
-          if (result.isConfirmed) {
-            setTimeout(() => {
-              window.location.reload();
-            }, 500);
-          }
-        });
-
-        form.reset();
-      },
-      onClose: () => {
-        popup.fire({
-          icon: "warning",
-          iconColor: "#ffc83d",
-          title: "Payment incomplete",
-          text: "You closed the payment dialog before completing the transaction. Please try again if you want to proceed.",
-        });
-      },
-    });
-
-    handler.openIframe();
-  };
 
   const { fields, append, remove } = useFieldArray({
     name: "children",
@@ -129,53 +65,25 @@ export default function KidsVirtualProgrammeForm() {
     setLoading(true);
 
     try {
-      const response = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL}kids-virtual-applications`,
+      const submitted = await request<SubmittedApplication>(
+        "apply/kids-applications",
         {
           method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(values),
+          body: JSON.stringify({
+          ...values,
+          numberOfChildren: undefined,
+          programmeKey: "KIDS_VIRTUAL",
+        }),
         }
       );
-
-      const res = await response.json();
-
-      if (res.status === "error" || res.status === "fail") {
-        throw new Error(res.message);
-      }
-
-      const applicationId = res.data._id;
-
-      const updatedConfig = {
-        ...config,
-        amount: calculateAmount(values.numberOfChildren),
-        metadata: {
-          custom_fields: [
-            {
-              display_name: "applicationId",
-              value: applicationId,
-              variable_name: "applicationId",
-            },
-            {
-              display_name: "applicationType",
-              value: "kids-virtual",
-              variable_name: "applicationType",
-            },
-          ],
-        },
-      };
-
-      handlePayment(updatedConfig);
+      const payment = await startPayment("kids-applications", submitted.id);
+      openCheckout(submitted.id, payment);
     } catch (error) {
-      console.log(error);
       toast({
         variant: "destructive",
         description:
-          error instanceof Error ? error.message : "something went wrong",
+          error instanceof Error ? error.message : "Something went wrong",
       });
-    } finally {
       setLoading(false);
     }
   };
@@ -188,7 +96,7 @@ export default function KidsVirtualProgrammeForm() {
 
     if (numChildren > currentLength) {
       for (let i = currentLength; i < numChildren; i++) {
-        append({ fullName: "", age: "", gender: "male" });
+        append({ fullName: "", age: "", gender: "MALE" });
       }
     } else if (numChildren < currentLength) {
       for (let i = currentLength - 1; i >= numChildren; i--) {
@@ -216,7 +124,7 @@ export default function KidsVirtualProgrammeForm() {
           </p>
         </div>
 
-        <KidsImportantRead type="virtual" />
+        <KidsImportantRead type="virtual" programme={programme} />
       </div>
 
       <Form {...form}>
@@ -251,7 +159,7 @@ export default function KidsVirtualProgrammeForm() {
 
           <FormField
             control={form.control}
-            name="parentMobileNumber"
+            name="parentPhone"
             render={({ field }) => (
               <FormItem>
                 <FormLabel>Parent&apos;s mobile number</FormLabel>
@@ -265,7 +173,7 @@ export default function KidsVirtualProgrammeForm() {
 
           <FormField
             control={form.control}
-            name="cityOfResidence"
+            name="city"
             render={({ field }) => (
               <FormItem>
                 <FormLabel>City of residence</FormLabel>
@@ -279,7 +187,7 @@ export default function KidsVirtualProgrammeForm() {
 
           <FormField
             control={form.control}
-            name="preferredDateTime"
+            name="preferredTime"
             render={({ field }) => (
               <FormItem>
                 <FormLabel>Choose preferred date and time</FormLabel>
@@ -291,7 +199,7 @@ export default function KidsVirtualProgrammeForm() {
                   >
                     <FormItem className="flex items-center space-x-3 space-y-0">
                       <FormControl>
-                        <RadioGroupItem value="morning" />
+                        <RadioGroupItem value="MORNING" />
                       </FormControl>
                       <FormLabel className="font-normal">
                         Starts July 20th (10:30am - 12:30pm)
@@ -299,7 +207,7 @@ export default function KidsVirtualProgrammeForm() {
                     </FormItem>
                     <FormItem className="flex items-center space-x-3 space-y-0">
                       <FormControl>
-                        <RadioGroupItem value="afternoon" />
+                        <RadioGroupItem value="AFTERNOON" />
                       </FormControl>
                       <FormLabel className="font-normal">
                         Starts July 20th (2:00pm - 4:00pm)
@@ -391,13 +299,13 @@ export default function KidsVirtualProgrammeForm() {
                         >
                           <FormItem className="flex items-center space-x-3 space-y-0">
                             <FormControl>
-                              <RadioGroupItem value="male" />
+                              <RadioGroupItem value="MALE" />
                             </FormControl>
                             <FormLabel className="font-normal">Male</FormLabel>
                           </FormItem>
                           <FormItem className="flex items-center space-x-3 space-y-0">
                             <FormControl>
-                              <RadioGroupItem value="female" />
+                              <RadioGroupItem value="FEMALE" />
                             </FormControl>
                             <FormLabel className="font-normal">
                               Female

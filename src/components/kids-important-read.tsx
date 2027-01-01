@@ -1,7 +1,16 @@
 import FormNotice from "@/components/form-notice";
-import React from "react";
+import { Programme } from "@/lib/programmes";
 
-const KidsImportantRead = ({ type }: { type: "virtual" | "physical" }) => {
+const naira = (amount: number | null) =>
+  amount === null ? "…" : `₦${(amount / 100).toLocaleString("en-NG")}`;
+
+const KidsImportantRead = ({
+  type,
+  programme,
+}: {
+  type: "virtual" | "physical";
+  programme: Programme | null;
+}) => {
   return (
     <FormNotice>
       <p className="mb-2">
@@ -19,9 +28,9 @@ const KidsImportantRead = ({ type }: { type: "virtual" | "physical" }) => {
         )}
       </ul>
       <p className="mb-2">
-        12 weekends tuition is {type === "physical" ? "₦70,000" : "₦60,000"} for
-        one child. If you have more than one child, you enjoy sibling discount -
-        each child pays {type === "physical" ? "₦69,000" : "₦59,000"}.
+        12 weekends tuition is {naira(programme?.priceMinor ?? null)} for one child.
+        If you have more than one child, you enjoy sibling discount - each child
+        pays {naira(programme?.siblingPriceMinor ?? null)}.
       </p>
 
       {type === "physical" && (
