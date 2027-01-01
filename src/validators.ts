@@ -34,19 +34,9 @@ export const formSchemaVirtual = z.object({
       }),
     },
   ),
-  classTime: z.enum(
-    [
-      "MORNING_10AM_12PM",
-      "AFTERNOON_1PM_3PM",
-      "EVENING_5PM_7PM",
-      "EVENING_7PM_9PM",
-    ],
-    {
-      errorMap: () => ({
-        message: "Please select an option.",
-      }),
-    },
-  ),
+  classTime: z.string().min(1, {
+    message: "Please select an option.",
+  }),
   source: z.enum(
     [
       "WHATSAPP",
@@ -191,7 +181,7 @@ const physicalChildSchema = z.object({
   age: z
     .string()
     .min(1, "Child's age is required")
-    .refine((val) => parseInt(val) >= 5, "Child must be at least 5 years old"),
+    .refine((val) => parseInt(val) >= 6, "Child must be at least 6 years old"),
   gender: z.enum(["MALE", "FEMALE"], {
     required_error: "Please select the child's gender",
   }),
@@ -210,7 +200,7 @@ export const kidsPhysicalProgrammeSchema = z.object({
     message: "You must agree to the terms and conditions",
   }),
   confirmChildAge: z.boolean().refine((val) => val === true, {
-    message: "You must confirm that your children are at least 5 years old",
+    message: "You must confirm that your children are at least 6 years old",
   }),
 });
 
@@ -221,3 +211,7 @@ export const formSchemaScholarship = formSchemaVirtual
       message: "You must accept the applicant declaration",
     }),
   });
+
+export type KidsVirtualProgrammeApplication = z.infer<typeof kidsVirtualProgrammeSchema>;
+
+export type KidsPhysicalProgrammeApplication = z.infer<typeof kidsPhysicalProgrammeSchema>;

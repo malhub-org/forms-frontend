@@ -16,6 +16,7 @@ import {
   formatPrice,
   ScholarshipOffer,
 } from "@/lib/scholarship";
+import { useProgramme } from "@/hooks/use-programme";
 import { linkStyle, SupportEmail } from "./message";
 
 export default function OfferDetails({
@@ -28,6 +29,7 @@ export default function OfferDetails({
   onPay: () => void;
 }) {
   const price = formatPrice(offer.priceMinor);
+  const { programme } = useProgramme("SCHOLARSHIP");
   const details = [
     { icon: User, label: "Name", value: `${offer.firstName} ${offer.lastName}` },
     { icon: Mail, label: "Email", value: offer.email },
@@ -42,8 +44,8 @@ export default function OfferDetails({
         <div className="bg-action p-5 sm:p-8">
           <FormHeading>Congratulations, {offer.firstName}.</FormHeading>
           <p className="mt-3 text-base text-foreground">
-            You have been selected for the MALhub 2027 Tech Scholarship. Pay the
-            commitment fee to accept your offer and confirm your place.
+            You have been selected for the {programme?.name ?? "scholarship"}.
+            Pay the commitment fee to accept your offer and confirm your place.
           </p>
         </div>
 

@@ -3,6 +3,7 @@ import { getProgrammes, Programme, ProgrammeKey } from "@/lib/programmes";
 
 export function useProgramme(key: ProgrammeKey) {
   const [programme, setProgramme] = useState<Programme | null>(null);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -11,12 +12,12 @@ export function useProgramme(key: ProgrammeKey) {
       .then((programmes) =>
         setProgramme(programmes.find((each) => each.key === key) ?? null)
       )
-      .catch((error) => {
-        if (!controller.signal.aborted) console.error(error);
+      .catch(() => {
+        if (!controller.signal.aborted) setFailed(true);
       });
 
     return () => controller.abort();
   }, [key]);
 
-  return programme;
+  return { programme, failed };
 }

@@ -24,6 +24,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useProgramme } from "@/hooks/use-programme";
+import ProgrammeUnavailable from "@/components/programme-unavailable";
 import { useToast } from "@/hooks/use-toast";
 import { formSchemaVirtual } from "@/validators";
 import { useState } from "react";
@@ -39,8 +40,10 @@ import { Checkbox } from "./ui/checkbox";
 export default function VirtualApplicationForm() {
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
-  const programme = useProgramme("VIRTUAL");
+  const [applicationId, setApplicationId] = useState<string | null>(null);
+  const { programme, failed } = useProgramme("VIRTUAL");
   const courses = programme?.courses ?? [];
+  const classTimes = programme?.classTimes ?? [];
 
   const form = useForm<z.infer<typeof formSchemaVirtual>>({
     resolver: zodResolver(formSchemaVirtual),
@@ -62,12 +65,17 @@ export default function VirtualApplicationForm() {
     setLoading(true);
 
     try {
-      const submitted = await request<SubmittedApplication>(
-        "apply/virtual-applications",
-        { method: "POST", body: JSON.stringify(values) }
-      );
-      const payment = await startPayment("virtual-applications", submitted.id);
-      openCheckout(submitted.id, payment);
+      const id =
+        applicationId ??
+        (
+          await request<SubmittedApplication>("apply/virtual-applications", {
+            method: "POST",
+            body: JSON.stringify(values),
+          })
+        ).id;
+      setApplicationId(id);
+      const payment = await startPayment("virtual-applications", id);
+      openCheckout(id, payment);
     } catch (error) {
       toast({
         variant: "destructive",
@@ -89,6 +97,7 @@ export default function VirtualApplicationForm() {
         <FormHeading>
           Apply to our virtual programme
         </FormHeading>
+        {failed && <ProgrammeUnavailable />}
 
         <p className="mt-3 text-base text-muted-foreground">
           Take the next step to become a highly sought-after tech enthusiast.
@@ -263,27 +272,15 @@ export default function VirtualApplicationForm() {
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent className="max-w-[350px] lg:max-w-full">
-                    <SelectItem
-                      value="MORNING_10AM_12PM"
-                      className="whitespace-normal"
-                    >
-                      Morning - 10:00 AM - 12:00 PM WAT
-                    </SelectItem>
-                    <SelectItem value="AFTERNOON_1PM_3PM">
-                      Afternoon - 01:00 PM - 03:00 PM WAT
-                    </SelectItem>
-                    <SelectItem
-                      value="EVENING_5PM_7PM"
-                      className="whitespace-normal"
-                    >
-                      Evening - 5:00 PM - 7:00 PM WAT
-                    </SelectItem>
-                    <SelectItem
-                      value="EVENING_7PM_9PM"
-                      className="whitespace-normal"
-                    >
-                      Evening - 7:00 PM - 9:00 PM WAT
-                    </SelectItem>
+                    {classTimes.map((time) => (
+                      <SelectItem
+                        key={time.key}
+                        value={time.key}
+                        className="whitespace-normal"
+                      >
+                        {time.label} WAT
+                      </SelectItem>
+                    ))}
                   </SelectContent>
                 </Select>
                 <FormMessage />
@@ -317,6 +314,9 @@ export default function VirtualApplicationForm() {
                     </SelectItem>
                     <SelectItem value="GOOGLE" className="whitespace-normal">
                       Google
+                    </SelectItem>
+                    <SelectItem value="REFERRAL" className="whitespace-normal">
+                      Referral
                     </SelectItem>
                     <SelectItem value="OTHER" className="whitespace-normal">
                       Other

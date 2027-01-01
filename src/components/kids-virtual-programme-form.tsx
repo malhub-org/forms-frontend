@@ -23,11 +23,14 @@ import {
   SelectValue,
 } from "./ui/select";
 import { useToast } from "@/hooks/use-toast";
-import { KidsVirtualProgrammeApplication } from "@/types/application";
-import { kidsVirtualProgrammeSchema } from "@/validators";
+import {
+  KidsVirtualProgrammeApplication,
+  kidsVirtualProgrammeSchema,
+} from "@/validators";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { request } from "@/lib/api";
+import { formatDate } from "@/lib/programmes";
 import {
   openCheckout,
   startPayment,
@@ -36,11 +39,13 @@ import {
 import { motion } from "framer-motion";
 import KidsImportantRead from "./kids-important-read";
 import { useProgramme } from "@/hooks/use-programme";
+import ProgrammeUnavailable from "@/components/programme-unavailable";
 
 export default function KidsVirtualProgrammeForm() {
   const { toast } = useToast();
-  const programme = useProgramme("KIDS_VIRTUAL");
+  const { programme, failed } = useProgramme("KIDS_VIRTUAL");
   const [loading, setLoading] = useState(false);
+  const [applicationId, setApplicationId] = useState<string | null>(null);
   const form = useForm<KidsVirtualProgrammeApplication>({
     resolver: zodResolver(kidsVirtualProgrammeSchema),
     defaultValues: {
@@ -65,19 +70,21 @@ export default function KidsVirtualProgrammeForm() {
     setLoading(true);
 
     try {
-      const submitted = await request<SubmittedApplication>(
-        "apply/kids-applications",
-        {
-          method: "POST",
-          body: JSON.stringify({
-          ...values,
-          numberOfChildren: undefined,
-          programmeKey: "KIDS_VIRTUAL",
-        }),
-        }
-      );
-      const payment = await startPayment("kids-applications", submitted.id);
-      openCheckout(submitted.id, payment);
+      const id =
+        applicationId ??
+        (
+          await request<SubmittedApplication>("apply/kids-applications", {
+            method: "POST",
+            body: JSON.stringify({
+              ...values,
+              numberOfChildren: undefined,
+              programmeKey: "KIDS_VIRTUAL",
+            }),
+          })
+        ).id;
+      setApplicationId(id);
+      const payment = await startPayment("kids-applications", id);
+      openCheckout(id, payment);
     } catch (error) {
       toast({
         variant: "destructive",
@@ -124,6 +131,7 @@ export default function KidsVirtualProgrammeForm() {
           </p>
         </div>
 
+        {failed && <ProgrammeUnavailable />}
         <KidsImportantRead type="virtual" programme={programme} />
       </div>
 
@@ -190,7 +198,11 @@ export default function KidsVirtualProgrammeForm() {
             name="preferredTime"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Choose preferred date and time</FormLabel>
+                <FormLabel>
+                  Preferred time
+                  {programme?.startDate &&
+                    ` (classes start ${formatDate(programme.startDate)})`}
+                </FormLabel>
                 <FormControl>
                   <RadioGroup
                     onValueChange={field.onChange}
@@ -202,7 +214,7 @@ export default function KidsVirtualProgrammeForm() {
                         <RadioGroupItem value="MORNING" />
                       </FormControl>
                       <FormLabel className="font-normal">
-                        Starts July 20th (10:30am - 12:30pm)
+                        Morning
                       </FormLabel>
                     </FormItem>
                     <FormItem className="flex items-center space-x-3 space-y-0">
@@ -210,7 +222,7 @@ export default function KidsVirtualProgrammeForm() {
                         <RadioGroupItem value="AFTERNOON" />
                       </FormControl>
                       <FormLabel className="font-normal">
-                        Starts July 20th (2:00pm - 4:00pm)
+                        Afternoon
                       </FormLabel>
                     </FormItem>
                   </RadioGroup>

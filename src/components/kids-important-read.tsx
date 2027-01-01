@@ -1,8 +1,8 @@
 import FormNotice from "@/components/form-notice";
-import { Programme } from "@/lib/programmes";
+import { formatPrice, Programme } from "@/lib/programmes";
 
-const naira = (amount: number | null) =>
-  amount === null ? "…" : `₦${(amount / 100).toLocaleString("en-NG")}`;
+const price = (amountMinor: number | null | undefined) =>
+  amountMinor == null ? "…" : formatPrice(amountMinor);
 
 const KidsImportantRead = ({
   type,
@@ -28,9 +28,9 @@ const KidsImportantRead = ({
         )}
       </ul>
       <p className="mb-2">
-        12 weekends tuition is {naira(programme?.priceMinor ?? null)} for one child.
-        If you have more than one child, you enjoy sibling discount - each child
-        pays {naira(programme?.siblingPriceMinor ?? null)}.
+        Tuition for the two-month programme is {price(programme?.priceMinor)}{" "}
+        for one child. If you have more than one child, you enjoy a sibling
+        discount: each child pays {price(programme?.siblingPriceMinor)}.
       </p>
 
       {type === "physical" && (
@@ -38,10 +38,10 @@ const KidsImportantRead = ({
           Please make payment to MALhub Technologies Ltd, 0043904582, STANBIC
           IBTC BANK and send evidence of payment to{" "}
           <a
-            href="mailto:sales@malhub.org"
+            href="mailto:hello@malhub.org"
             className="font-medium text-link underline underline-offset-4"
           >
-            sales@malhub.org
+            hello@malhub.org
           </a>
         </p>
       )}

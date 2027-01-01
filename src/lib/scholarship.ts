@@ -1,10 +1,11 @@
 import * as z from "zod";
 import { request } from "@/lib/api";
+import { formatDate, formatPrice } from "@/lib/programmes";
 import { ApplicationPayment } from "@/lib/payments";
 import { formSchemaScholarship } from "@/validators";
 
 export { RequestError } from "@/lib/api";
-export { formatPrice } from "@/lib/programmes";
+export { formatDate, formatPrice };
 
 export type ScholarshipAnswers = z.infer<typeof formSchemaScholarship>;
 
@@ -53,14 +54,6 @@ export const verifyOfferPayment = (token: string, paymentId: string) =>
     `${offerPath(token)}/payments/${paymentId}/verify`,
     { method: "POST" }
   );
-
-export const formatDate = (date: string) =>
-  new Intl.DateTimeFormat("en-GB", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    timeZone: "Africa/Lagos",
-  }).format(new Date(date));
 
 export const formatDeadline = (deadline: string) =>
   `11:59pm on ${formatDate(deadline)} (Nigeria time)`;

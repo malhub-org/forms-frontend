@@ -23,6 +23,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useProgramme } from "@/hooks/use-programme";
+import ProgrammeUnavailable from "@/components/programme-unavailable";
 import { useToast } from "@/hooks/use-toast";
 import { formSchemaScholarship } from "@/validators";
 import { useState } from "react";
@@ -40,7 +41,7 @@ import FeeNotice from "./fee-notice";
 export default function ScholarshipApplicationForm() {
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
-  const programme = useProgramme("SCHOLARSHIP");
+  const { programme, failed } = useProgramme("SCHOLARSHIP");
   const courses = programme?.courses ?? [];
   const fee = programme?.priceMinor
     ? `a one-time commitment fee of ${formatPrice(programme.priceMinor)}`
@@ -98,7 +99,12 @@ export default function ScholarshipApplicationForm() {
   }
 
   if (programme && !programme.applicationsOpen && programme.applicationDeadline) {
-    return <ApplicationsClosed deadline={programme.applicationDeadline} />;
+    return (
+      <ApplicationsClosed
+        name={programme.name}
+        deadline={programme.applicationDeadline}
+      />
+    );
   }
 
   return (
@@ -110,8 +116,9 @@ export default function ScholarshipApplicationForm() {
     >
       <div className="mb-10">
         <FormHeading>
-          MALhub 2027 Tech Scholarship Application
+          {programme?.name ?? "Scholarship"} application
         </FormHeading>
+        {failed && <ProgrammeUnavailable />}
 
         <p className="mt-3 text-base text-muted-foreground">
           Take the next step to become a highly sought-after tech enthusiast.
@@ -302,6 +309,9 @@ export default function ScholarshipApplicationForm() {
                     </SelectItem>
                     <SelectItem value="GOOGLE" className="whitespace-normal">
                       Google
+                    </SelectItem>
+                    <SelectItem value="REFERRAL" className="whitespace-normal">
+                      Referral
                     </SelectItem>
                     <SelectItem value="OTHER" className="whitespace-normal">
                       Other

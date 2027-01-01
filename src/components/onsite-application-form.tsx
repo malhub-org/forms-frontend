@@ -24,6 +24,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useProgramme } from "@/hooks/use-programme";
+import ProgrammeUnavailable from "@/components/programme-unavailable";
 import { useToast } from "@/hooks/use-toast";
 import { request } from "@/lib/api";
 import { formSchemaOnsite } from "@/validators";
@@ -34,7 +35,8 @@ import { Checkbox } from "./ui/checkbox";
 export default function OnsiteApplicationForm() {
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
-  const courses = useProgramme("ONSITE")?.courses ?? [];
+  const { programme, failed } = useProgramme("ONSITE");
+  const courses = programme?.courses ?? [];
 
   const form = useForm<z.infer<typeof formSchemaOnsite>>({
     resolver: zodResolver(formSchemaOnsite),
@@ -92,6 +94,7 @@ export default function OnsiteApplicationForm() {
         <FormHeading>
           Apply to our onsite programme
         </FormHeading>
+        {failed && <ProgrammeUnavailable />}
 
         <p className="mt-3 text-base text-muted-foreground">
           Take the next step to become a highly sought-after tech enthusiast.

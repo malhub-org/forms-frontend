@@ -3,8 +3,10 @@
 import { Checkbox } from "@/components/ui/checkbox";
 import { useToast } from "@/hooks/use-toast";
 import { request } from "@/lib/api";
-import { KidsPhysicalProgrammeApplication } from "@/types/application";
-import { kidsPhysicalProgrammeSchema } from "@/validators";
+import {
+  KidsPhysicalProgrammeApplication,
+  kidsPhysicalProgrammeSchema,
+} from "@/validators";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { motion } from "framer-motion";
 import Link from "next/link";
@@ -12,6 +14,7 @@ import { useEffect, useState } from "react";
 import { useFieldArray, useForm } from "react-hook-form";
 import KidsImportantRead from "./kids-important-read";
 import { useProgramme } from "@/hooks/use-programme";
+import ProgrammeUnavailable from "@/components/programme-unavailable";
 import FormHeading from "@/components/form-heading";
 import SubmitButton from "@/components/submit-button";
 import {
@@ -34,7 +37,7 @@ import {
 
 export default function KidsPhysicalProgrammeForm() {
   const { toast } = useToast();
-  const programme = useProgramme("KIDS_PHYSICAL");
+  const { programme, failed } = useProgramme("KIDS_PHYSICAL");
   const [loading, setLoading] = useState(false);
   const form = useForm<KidsPhysicalProgrammeApplication>({
     resolver: zodResolver(kidsPhysicalProgrammeSchema),
@@ -125,6 +128,7 @@ export default function KidsPhysicalProgrammeForm() {
           </p>
         </div>
 
+        {failed && <ProgrammeUnavailable />}
         <KidsImportantRead type="physical" programme={programme} />
       </div>
 
@@ -337,7 +341,7 @@ export default function KidsPhysicalProgrammeForm() {
                 </FormControl>
                 <div className="space-y-1 leading-none">
                   <FormLabel>
-                    I confirm that my child/children are at least 5 years old
+                    I confirm that my child/children are at least 6 years old
                   </FormLabel>
                 </div>
               </FormItem>

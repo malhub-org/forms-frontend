@@ -34,3 +34,11 @@ export const getProgrammes = (signal?: AbortSignal) =>
 
 export const formatPrice = (priceMinor: number) =>
   `₦${(priceMinor / 100).toLocaleString("en-NG")}`;
+
+export const formatDate = (date: string) =>
+  new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "Africa/Lagos",
+  }).format(new Date(date));
